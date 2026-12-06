@@ -1,0 +1,55 @@
+{
+  "purpose": "Controlled comparator probe; not an agent rollout or a paper-result ablation",
+  "skillopt_revision": "9a4b84873939f1ccbbc90471b37b53861077d81f",
+  "evaluator_sha256": "341dd5a5e6109460fce41b336d78a897bd691159c5410a5fd98701de713dd162",
+  "dataset_revision": "ab0b742b0fc95b946f212d80ac7771b5531272e4",
+  "archive_sha256": "10ef893dd29cb13ab97143ea787e68cdc9574a13873ab9a54e50b31dc03fc949",
+  "openpyxl_version": "3.1.5",
+  "task": {
+    "id": 36277,
+    "instruction": "How can I create a lookup formula that returns results based on header names, which works correctly when dragged down in Excel 2019?",
+    "spreadsheet_path": "spreadsheet/36277",
+    "instruction_type": "Cell-Level Manipulation",
+    "answer_position": "I2:I5"
+  },
+  "split": "test",
+  "worksheet": "Sheet2",
+  "target_formulas": {
+    "I2": "=IFERROR(INDEX($A$1:$E$25,MATCH($I$1,$B$1:$B$25,0),MATCH(H2,$1:$1,0)),\"\")",
+    "I3": "=IFERROR(INDEX($A$1:$E$25,MATCH($I$1,$B$1:$B$25,0),MATCH(H3,$1:$1,0)),\"\")",
+    "I4": "=IFERROR(INDEX($A$1:$E$25,MATCH($I$1,$B$1:$B$25,0),MATCH(H4,$1:$1,0)),\"\")",
+    "I5": "=IFERROR(INDEX($A$1:$E$25,MATCH($I$1,$B$1:$B$25,0),MATCH(H5,$1:$1,0)),\"\")"
+  },
+  "results": {
+    "original_reference": {
+      "passes": true,
+      "message": "",
+      "target_values_read_by_grader": {
+        "I2": "Social Media",
+        "I3": "Free",
+        "I4": 1500,
+        "I5": 1600
+      }
+    },
+    "same_formulas_resaved_without_recalculation": {
+      "passes": false,
+      "message": "value@Sheet2!I2: gt='Social Media' pred=None",
+      "target_values_read_by_grader": {
+        "I2": null,
+        "I3": null,
+        "I4": null,
+        "I5": null
+      }
+    },
+    "reference_values_written_as_literals": {
+      "passes": true,
+      "message": "",
+      "target_values_read_by_grader": {
+        "I2": "Social Media",
+        "I3": "Free",
+        "I4": 1500,
+        "I5": 1600
+      }
+    }
+  }
+}

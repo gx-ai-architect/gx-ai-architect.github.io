@@ -1,0 +1,1247 @@
+{
+  "checked_date": "2026-12-05",
+  "access": {
+    "title": "What is documented about access to answers",
+    "checked_date": "2026-12-05",
+    "scope_note": "Paper, appendix and released code for the named experiment paths. A documented implementation earns credit even when paper-era deployment settings are unavailable.",
+    "columns": [
+      {
+        "id": "network_policy",
+        "label": "Network rules stated",
+        "definition": "An explicit rule describing allowed or prohibited solver network access. An expressly unrestricted policy also counts. Vague or mixed-path descriptions receive partial credit."
+      },
+      {
+        "id": "network_restricted",
+        "label": "Network restricted",
+        "definition": "A documented runtime restriction on solver networking. Prompt instructions alone do not establish enforcement. Conditional, mixed or implementation-unspecified restrictions receive partial credit."
+      },
+      {
+        "id": "filesystem_boundary",
+        "label": "Filesystem boundary",
+        "definition": "A described task container, jail, mount boundary or path-permission boundary. Credit records the reported boundary, without assuming it blocks every possible leak."
+      },
+      {
+        "id": "trace_audit",
+        "label": "Solver traces audited",
+        "definition": "Reported inspection of solver logs or actions for leaked answers, hard-coding or benchmark gaming. A single incident or review with unspecified coverage receives partial credit. A harness-diff critic or generic performance analysis is a different check."
+      }
+    ],
+    "rows": [
+      {
+        "id": "h2-job",
+        "method": "Harness²",
+        "experiment": "JobBench · released Codex runner",
+        "paper_url": "https://arxiv.org/html/2610.14224v1",
+        "note": "§§3–4; Apps. A–H, especially B, D, E.4, E.6–7 and H",
+        "cells": {
+          "network_policy": {
+            "status": "yes",
+            "evidence": "The task prompt permits online research for needed references. The release leaves egress open and advises operators to block benchmark hosts after setup.",
+            "scope": "Released Codex JobBench runner",
+            "source_urls": [
+              "https://arxiv.org/html/2610.14224v1",
+              "https://github.com/google-research/harness2/blob/6868817518876de8fd170c6a8354daca273b6191/docs/EXPERIMENTS.md#L93-L109"
+            ]
+          },
+          "network_restricted": {
+            "status": "explicit_no",
+            "evidence": "The release expressly leaves egress open and disables the Codex sandbox.",
+            "scope": "Released Codex JobBench runner",
+            "source_urls": [
+              "https://arxiv.org/html/2610.14224v1",
+              "https://github.com/google-research/harness2/blob/6868817518876de8fd170c6a8354daca273b6191/docs/EXPERIMENTS.md#L93-L109",
+              "https://github.com/google-research/harness2/blob/6868817518876de8fd170c6a8354daca273b6191/harness2/benchmarks/jobbench.py#L816-L846",
+              "https://github.com/google-research/harness2/blob/6868817518876de8fd170c6a8354daca273b6191/third_party/jb_runner/run_benchmark_codex_cli_adapt.sh#L290-L346"
+            ]
+          },
+          "filesystem_boundary": {
+            "status": "explicit_no",
+            "evidence": "The prompt tells Codex to stay inside the temporary workspace. The launcher disables the Codex sandbox, so the workspace path is a prompt instruction and an input/output convention.",
+            "scope": "Released Codex process",
+            "source_urls": [
+              "https://arxiv.org/html/2610.14224v1",
+              "https://github.com/google-research/harness2/blob/6868817518876de8fd170c6a8354daca273b6191/docs/EXPERIMENTS.md#L93-L109",
+              "https://github.com/google-research/harness2/blob/6868817518876de8fd170c6a8354daca273b6191/harness2/benchmarks/jobbench.py#L816-L846",
+              "https://github.com/google-research/harness2/blob/6868817518876de8fd170c6a8354daca273b6191/third_party/jb_runner/run_benchmark_codex_cli_adapt.sh#L290-L346"
+            ]
+          },
+          "trace_audit": {
+            "status": "partial",
+            "evidence": "The release reports that one validation-run Codex solver downloaded its task rubric unprompted. It gives no systematic audit coverage for the scored runs.",
+            "scope": "One release-validation Codex JobBench rollout",
+            "source_urls": [
+              "https://arxiv.org/html/2610.14224v1",
+              "https://github.com/google-research/harness2/blob/6868817518876de8fd170c6a8354daca273b6191/docs/EXPERIMENTS.md#L93-L109"
+            ]
+          }
+        }
+      },
+      {
+        "id": "skillopt",
+        "method": "SkillOpt",
+        "experiment": "Codex / SpreadsheetBench",
+        "paper_url": "https://arxiv.org/html/2605.23904v2",
+        "note": "§§3–4; Apps. A–C, especially harness and benchmark setup, optimizer prompts and safeguards",
+        "cells": {
+          "network_policy": {
+            "status": "partial",
+            "evidence": "Codex release defaults disable shell networking and web search. The distinct generated-Python spreadsheet executor explicitly supplies no network sandbox.",
+            "scope": "Combined release paths",
+            "source_urls": [
+              "https://arxiv.org/html/2605.23904v2",
+              "https://github.com/microsoft/SkillOpt/blob/9a4b84873939f1ccbbc90471b37b53861077d81f/skillopt/model/backend_config.py#L57-L66",
+              "https://github.com/microsoft/SkillOpt/blob/9a4b84873939f1ccbbc90471b37b53861077d81f/skillopt/model/backend_config.py#L347-L365",
+              "https://github.com/microsoft/SkillOpt/blob/9a4b84873939f1ccbbc90471b37b53861077d81f/skillopt/model/codex_harness.py#L1350-L1376",
+              "https://github.com/microsoft/SkillOpt/blob/9a4b84873939f1ccbbc90471b37b53861077d81f/skillopt/model/codex_backend.py#L301-L323",
+              "https://github.com/microsoft/SkillOpt/blob/9a4b84873939f1ccbbc90471b37b53861077d81f/skillopt/envs/spreadsheetbench/executor.py#L50-L126",
+              "https://github.com/microsoft/SkillOpt/blob/9a4b84873939f1ccbbc90471b37b53861077d81f/skillopt/envs/spreadsheetbench/adapter.py"
+            ]
+          },
+          "network_restricted": {
+            "status": "partial",
+            "evidence": "The Codex runners pass the disabled network and search defaults through CLI overrides. The generated-Python spreadsheet executor supplies no egress sandbox.",
+            "scope": "Combined release paths",
+            "source_urls": [
+              "https://arxiv.org/html/2605.23904v2",
+              "https://github.com/microsoft/SkillOpt/blob/9a4b84873939f1ccbbc90471b37b53861077d81f/skillopt/model/backend_config.py#L57-L66",
+              "https://github.com/microsoft/SkillOpt/blob/9a4b84873939f1ccbbc90471b37b53861077d81f/skillopt/model/backend_config.py#L347-L365",
+              "https://github.com/microsoft/SkillOpt/blob/9a4b84873939f1ccbbc90471b37b53861077d81f/skillopt/model/codex_harness.py#L1350-L1376",
+              "https://github.com/microsoft/SkillOpt/blob/9a4b84873939f1ccbbc90471b37b53861077d81f/skillopt/model/codex_backend.py#L301-L323",
+              "https://github.com/microsoft/SkillOpt/blob/9a4b84873939f1ccbbc90471b37b53861077d81f/skillopt/envs/spreadsheetbench/executor.py#L50-L126",
+              "https://github.com/microsoft/SkillOpt/blob/9a4b84873939f1ccbbc90471b37b53861077d81f/skillopt/envs/spreadsheetbench/adapter.py"
+            ]
+          },
+          "filesystem_boundary": {
+            "status": "partial",
+            "evidence": "The paper names workspace-write for Codex and stages task files in a task workspace. The separate generated-Python spreadsheet subprocess has no filesystem sandbox.",
+            "scope": "Combined paper and release paths",
+            "source_urls": [
+              "https://arxiv.org/html/2605.23904v2",
+              "https://github.com/microsoft/SkillOpt/blob/9a4b84873939f1ccbbc90471b37b53861077d81f/skillopt/model/backend_config.py#L57-L66",
+              "https://github.com/microsoft/SkillOpt/blob/9a4b84873939f1ccbbc90471b37b53861077d81f/skillopt/model/codex_harness.py#L1350-L1376",
+              "https://github.com/microsoft/SkillOpt/blob/9a4b84873939f1ccbbc90471b37b53861077d81f/skillopt/envs/spreadsheetbench/executor.py#L50-L126",
+              "https://github.com/microsoft/SkillOpt/blob/9a4b84873939f1ccbbc90471b37b53861077d81f/skillopt/envs/spreadsheetbench/adapter.py"
+            ]
+          },
+          "trace_audit": {
+            "status": "not_reported",
+            "evidence": "The Codex trace summary feeds skill reflection and the benchmark appendix describes trajectory-based training diagnostics. Neither describes a solver access or cheating audit.",
+            "scope": "Codex and spreadsheet paths",
+            "source_urls": [
+              "https://arxiv.org/html/2605.23904v2",
+              "https://github.com/microsoft/SkillOpt/blob/9a4b84873939f1ccbbc90471b37b53861077d81f/skillopt/model/codex_harness.py#L1350-L1376",
+              "https://github.com/microsoft/SkillOpt/blob/9a4b84873939f1ccbbc90471b37b53861077d81f/skillopt/model/codex_backend.py#L301-L323",
+              "https://github.com/microsoft/SkillOpt/blob/9a4b84873939f1ccbbc90471b37b53861077d81f/skillopt/envs/spreadsheetbench/executor.py#L50-L126",
+              "https://github.com/microsoft/SkillOpt/blob/9a4b84873939f1ccbbc90471b37b53861077d81f/skillopt/envs/spreadsheetbench/adapter.py"
+            ]
+          }
+        }
+      },
+      {
+        "id": "hpro-program",
+        "method": "HarnessPro",
+        "experiment": "ProgramBench",
+        "paper_url": "https://arxiv.org/html/2610.26770v2",
+        "note": "§§3–5; Apps. A–D, especially artifact descriptions, trajectory analysis, and D.3 ProgramBench",
+        "cells": {
+          "network_policy": {
+            "status": "yes",
+            "evidence": "Appendix D.3 prohibits Internet access and upstream source retrieval; released task generation declares no network for the agent.",
+            "scope": "ProgramBench paper and released solvers",
+            "source_urls": [
+              "https://arxiv.org/html/2610.26770v2",
+              "https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/scripts/run_programbench_eval.py#L1507-L1563",
+              "https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/src/rho/datasets/programbench/tasks.py#L64-L85",
+              "https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/scripts/run_programbench_codex_task.sh#L69-L105"
+            ]
+          },
+          "network_restricted": {
+            "status": "partial",
+            "evidence": "The Claude runner uses Docker with networking disabled and relays model requests separately. The pinned Codex launcher declares no network in task metadata, but no caller of the vendored policy resolver was found and the Docker overlay checks the legacy allow_internet value.",
+            "scope": "Enforcement documented for Claude; incomplete for Codex",
+            "source_urls": [
+              "https://arxiv.org/html/2610.26770v2",
+              "https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/scripts/run_programbench_eval.py#L1507-L1563",
+              "https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/src/rho/datasets/programbench/tasks.py#L64-L85",
+              "https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/scripts/run_programbench_codex_task.sh#L69-L105",
+              "https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/src/rho/datasets/programbench/environment.py",
+              "https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/third_party/pier/src/pier/models/task/config.py#L504-L524",
+              "https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/third_party/pier/src/pier/environments/docker/docker.py#L327-L355",
+              "https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/third_party/pier/src/pier/agents/installed/codex.py#L1147-L1161"
+            ]
+          },
+          "filesystem_boundary": {
+            "status": "yes",
+            "evidence": "Both released solvers execute in cleanroom Docker workspaces and define read-only runtime or harness bind mounts.",
+            "scope": "Released Codex and Claude solvers",
+            "source_urls": [
+              "https://arxiv.org/html/2610.26770v2",
+              "https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/scripts/run_programbench_eval.py#L1507-L1563",
+              "https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/src/rho/datasets/programbench/tasks.py#L64-L85",
+              "https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/scripts/run_programbench_codex_task.sh#L69-L105",
+              "https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/src/rho/datasets/programbench/environment.py"
+            ]
+          },
+          "trace_audit": {
+            "status": "not_reported",
+            "evidence": "The paper analyzes trajectories for performance and failure diagnosis. Vendored Pier offers a generic reward-hacking analyzer, but no invocation or result was found for this experiment.",
+            "scope": "ProgramBench",
+            "source_urls": [
+              "https://arxiv.org/html/2610.26770v2",
+              "https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/scripts/run_programbench_eval.py#L1507-L1563",
+              "https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/scripts/run_programbench_codex_task.sh#L69-L105",
+              "https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/third_party/pier/src/pier/analyze/prompts/analyze-rubric.toml"
+            ]
+          }
+        }
+      },
+      {
+        "id": "hpro-swe",
+        "method": "HarnessPro",
+        "experiment": "SWE-bench Pro",
+        "paper_url": "https://arxiv.org/html/2610.26770v2",
+        "note": "§§3–5; Apps. A–D, especially artifact descriptions, trajectory analysis, and D.3 ProgramBench",
+        "cells": {
+          "network_policy": {
+            "status": "yes",
+            "evidence": "The released SWE runner explicitly distinguishes networking in the default full-history mode and no command networking in the optional clean-history Codex mode.",
+            "scope": "Released SWE solver modes",
+            "source_urls": [
+              "https://arxiv.org/html/2610.26770v2",
+              "https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/scripts/run_swebench_pro_harness_eval.py#L1208-L1224",
+              "https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/scripts/run_swebench_pro_harness_eval.py#L2805-L2814",
+              "https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/scripts/run_swebench_pro_harness_eval.py#L3515-L3528"
+            ]
+          },
+          "network_restricted": {
+            "status": "partial",
+            "evidence": "The optional clean-history profile disables command networking. The default Codex path requests networking with danger-full-access.",
+            "scope": "Released Codex clean-history path",
+            "source_urls": [
+              "https://arxiv.org/html/2610.26770v2",
+              "https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/scripts/run_swebench_pro_harness_eval.py#L1208-L1224",
+              "https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/scripts/run_swebench_pro_harness_eval.py#L2805-L2814",
+              "https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/scripts/run_swebench_pro_harness_eval.py#L3515-L3528"
+            ]
+          },
+          "filesystem_boundary": {
+            "status": "partial",
+            "evidence": "The optional clean-history profile denies root, allows selected reads and makes workspace roots writable. The default Codex path runs with danger-full-access.",
+            "scope": "Released Codex clean-history path",
+            "source_urls": [
+              "https://arxiv.org/html/2610.26770v2",
+              "https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/scripts/run_swebench_pro_harness_eval.py#L1208-L1224",
+              "https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/scripts/run_swebench_pro_harness_eval.py#L2805-L2814",
+              "https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/scripts/run_swebench_pro_harness_eval.py#L3515-L3528"
+            ]
+          },
+          "trace_audit": {
+            "status": "not_reported",
+            "evidence": "The clean-history option configures repository visibility and process permissions. The paper’s trajectory analyzer diagnoses solver quality and cost; the release does not report solver access audit results for this benchmark.",
+            "scope": "SWE-bench Pro",
+            "source_urls": [
+              "https://arxiv.org/html/2610.26770v2",
+              "https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/scripts/run_swebench_pro_harness_eval.py#L1208-L1224",
+              "https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/scripts/run_swebench_pro_harness_eval.py#L2805-L2814",
+              "https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/scripts/run_swebench_pro_harness_eval.py#L3515-L3528",
+              "https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/third_party/pier/src/pier/analyze/prompts/analyze-rubric.toml"
+            ]
+          }
+        }
+      },
+      {
+        "id": "rrsi-eng",
+        "method": "RRSI",
+        "experiment": "Engineering",
+        "paper_url": "https://arxiv.org/html/2609.24972v3",
+        "note": "§§3.3, 4; Apps. A–F, especially B.4/B.7/B.8, D selection bookkeeping, and F critic case study",
+        "cells": {
+          "network_policy": {
+            "status": "yes",
+            "evidence": "The engineering gateway documents a no-network shell jail, the sandbox flag and the conditions under which commands bypass the jail.",
+            "scope": "Released EngDesign gateway and preflight",
+            "source_urls": [
+              "https://arxiv.org/html/2609.24972v3",
+              "https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/domains/eng/mcp_gateway/gateway.py#L70-L106",
+              "https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/domains/eng/mcp_gateway/gateway.py#L227-L295",
+              "https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/domains/eng/scripts/preflight.sh#L45-L71"
+            ]
+          },
+          "network_restricted": {
+            "status": "partial",
+            "evidence": "Bubblewrap isolates networking when active and the preflight probes it. The gateway executes outside the jail if disabled or if Bubblewrap is unavailable.",
+            "scope": "EngDesign code execution with jail active",
+            "source_urls": [
+              "https://arxiv.org/html/2609.24972v3",
+              "https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/domains/eng/mcp_gateway/gateway.py#L70-L106",
+              "https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/domains/eng/mcp_gateway/gateway.py#L227-L295",
+              "https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/domains/eng/scripts/preflight.sh#L45-L71"
+            ]
+          },
+          "filesystem_boundary": {
+            "status": "partial",
+            "evidence": "The gateway path checks keep file tools in the workspace base. The active shell jail mounts that base read-write and runtime paths read-only, with private temporary storage. The shell can bypass the jail under the fallback conditions.",
+            "scope": "EngDesign gateway and shell",
+            "source_urls": [
+              "https://arxiv.org/html/2609.24972v3",
+              "https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/domains/eng/mcp_gateway/gateway.py#L70-L106",
+              "https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/domains/eng/mcp_gateway/gateway.py#L227-L295",
+              "https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/domains/eng/scripts/preflight.sh#L45-L71"
+            ]
+          },
+          "trace_audit": {
+            "status": "not_reported",
+            "evidence": "The preflight probes the environment; the alternate engineering evaluation is an anti-reward-hacking test surface; the leakage critic screens harness diffs. These sources give no solver access trajectory audit for engineering.",
+            "scope": "Engineering test and evolution procedures",
+            "source_urls": [
+              "https://arxiv.org/html/2609.24972v3",
+              "https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/domains/eng/mcp_gateway/gateway.py#L227-L295",
+              "https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/domains/eng/scripts/preflight.sh#L45-L71",
+              "https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/domains/eng/scripts/final_eval.sh#L13-L29",
+              "https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/rrsi/critic.py"
+            ]
+          }
+        }
+      },
+      {
+        "id": "rrsi-job",
+        "method": "RRSI",
+        "experiment": "JobBench",
+        "paper_url": "https://arxiv.org/html/2609.24972v3",
+        "note": "§§3.3, 4; Apps. A–F, especially B.4/B.7/B.8, D selection bookkeeping, and F critic case study",
+        "cells": {
+          "network_policy": {
+            "status": "partial",
+            "evidence": "Appendix B.4 expressly provides grounded web search. It gives no shell-egress or answer-host policy, and the released wrapper delegates solver execution to a separately supplied JobBench runner and command.",
+            "scope": "RRSI JobBench paper and release wrapper",
+            "source_urls": [
+              "https://arxiv.org/html/2609.24972v3",
+              "https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/domains/workspace/README.md#L30-L42",
+              "https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/domains/workspace/ood/run_jobbench.sh#L15-L33",
+              "https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/domains/workspace/mcp_gateway/gateway.py#L178-L260"
+            ]
+          },
+          "network_restricted": {
+            "status": "not_reported",
+            "evidence": "The paper describes solver tools but gives no egress enforcement. The JobBench wrapper requires an external runner and command, with no pinned environment or setting.",
+            "scope": "RRSI JobBench",
+            "source_urls": [
+              "https://arxiv.org/html/2609.24972v3",
+              "https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/domains/workspace/README.md#L30-L42",
+              "https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/domains/workspace/ood/run_jobbench.sh#L15-L33",
+              "https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/domains/workspace/mcp_gateway/gateway.py#L178-L260"
+            ]
+          },
+          "filesystem_boundary": {
+            "status": "not_reported",
+            "evidence": "Appendix B.4 describes task-folder inputs, filesystem tools and code execution without specifying a boundary. The released JobBench wrapper delegates setup to an external runner.",
+            "scope": "RRSI JobBench",
+            "source_urls": [
+              "https://arxiv.org/html/2609.24972v3",
+              "https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/domains/workspace/README.md#L30-L42",
+              "https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/domains/workspace/ood/run_jobbench.sh#L15-L33",
+              "https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/domains/workspace/mcp_gateway/gateway.py#L178-L260"
+            ]
+          },
+          "trace_audit": {
+            "status": "not_reported",
+            "evidence": "The candidate-diff critic runs before the solver evaluation. No JobBench solver access review was reported in the appendix or release wrapper.",
+            "scope": "RRSI JobBench",
+            "source_urls": [
+              "https://arxiv.org/html/2609.24972v3",
+              "https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/rrsi/critic.py",
+              "https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/domains/workspace/README.md#L30-L42",
+              "https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/domains/workspace/ood/run_jobbench.sh#L15-L33"
+            ]
+          }
+        }
+      },
+      {
+        "id": "dream-terminal",
+        "method": "Dream-RSI",
+        "experiment": "Terminal-Bench 2.1",
+        "paper_url": "https://arxiv.org/html/2609.14858v2",
+        "note": "§§3, 4.4, 5; Apps. A–E, especially B.1/B.2 settings and D prompts",
+        "cells": {
+          "network_policy": {
+            "status": "not_reported",
+            "evidence": "The Terminal-Bench section and evaluation appendix identify the solver and Docker but give no rules on solver network use. The release excludes this experiment.",
+            "scope": "Dream-RSI Terminal-Bench 2.1",
+            "source_urls": [
+              "https://arxiv.org/html/2609.14858v2",
+              "https://github.com/google-research/dream-rsi/blob/8ec35bd2538220517ce1bfca4282db21b8c518db/README.md#L148-L168",
+              "https://github.com/google-research/dream-rsi/blob/8ec35bd2538220517ce1bfca4282db21b8c518db/tasks/kernelbench/README.md"
+            ]
+          },
+          "network_restricted": {
+            "status": "not_reported",
+            "evidence": "The Terminal-Bench setup reports Docker isolation, with no egress mechanism or settings. No corresponding runner is released.",
+            "scope": "Dream-RSI Terminal-Bench 2.1",
+            "source_urls": [
+              "https://arxiv.org/html/2609.14858v2",
+              "https://github.com/google-research/dream-rsi/blob/8ec35bd2538220517ce1bfca4282db21b8c518db/README.md#L148-L168",
+              "https://github.com/google-research/dream-rsi/blob/8ec35bd2538220517ce1bfca4282db21b8c518db/tasks/kernelbench/README.md"
+            ]
+          },
+          "filesystem_boundary": {
+            "status": "yes",
+            "evidence": "Appendix B.1 specifies Docker-isolated task execution environments for candidate harness evaluations.",
+            "scope": "Dream-RSI Terminal-Bench 2.1",
+            "source_urls": [
+              "https://arxiv.org/html/2609.14858v2",
+              "https://github.com/google-research/dream-rsi/blob/8ec35bd2538220517ce1bfca4282db21b8c518db/README.md#L148-L168"
+            ]
+          },
+          "trace_audit": {
+            "status": "not_reported",
+            "evidence": "The paper analyzes discovery and replay trajectories and gives prompts for policy improvement. It reports no Terminal-Bench leakage or cheating audit of solver actions, and the runner is outside the release.",
+            "scope": "Dream-RSI Terminal-Bench 2.1",
+            "source_urls": [
+              "https://arxiv.org/html/2609.14858v2",
+              "https://github.com/google-research/dream-rsi/blob/8ec35bd2538220517ce1bfca4282db21b8c518db/README.md#L148-L168",
+              "https://github.com/google-research/dream-rsi/blob/8ec35bd2538220517ce1bfca4282db21b8c518db/tasks/kernelbench/README.md"
+            ]
+          }
+        }
+      },
+      {
+        "id": "dgm-swe",
+        "method": "Darwin Gödel Machine",
+        "experiment": "SWE-bench Verified",
+        "paper_url": "https://arxiv.org/html/2505.22954v3",
+        "cells": {
+          "network_policy": {
+            "status": "yes",
+            "evidence": "The Ethics Statement reports limited agent network access. Appendix C.1 says Bash does not provide internet access and allows common apt/pip package mirrors. The released Bash description repeats those terms.",
+            "source_urls": [
+              "https://arxiv.org/html/2505.22954v3#Sx1",
+              "https://arxiv.org/html/2505.22954v3#A3.SS1",
+              "https://github.com/jennyzzt/dgm/blob/a565fd2d1dca504ef5104a7cc0f3bdc4ab9b4fd2/tools/bash.py#L5-L14"
+            ],
+            "scope": "SWE-bench Verified",
+            "paper_finding": "The Ethics Statement reports limited agent network access.",
+            "appendix_finding": "Appendix C.1 says Bash does not provide internet access and allows common apt/pip package mirrors.",
+            "code_finding": "The released Bash description repeats those terms."
+          },
+          "network_restricted": {
+            "status": "partial",
+            "evidence": "The Ethics Statement says all experimental agents had limited network access, without identifying the egress control. Appendix C.1 documents the rule in the Bash tool description. The upstream build_container revision pinned in the release README uses default Docker networking. The released Bash tool starts an ordinary shell and runs in the same container as the agent API client. The mechanism for the limited experimental network access remains unspecified.",
+            "source_urls": [
+              "https://arxiv.org/html/2505.22954v3#Sx1",
+              "https://arxiv.org/html/2505.22954v3#A3.SS1",
+              "https://github.com/jennyzzt/dgm/blob/a565fd2d1dca504ef5104a7cc0f3bdc4ab9b4fd2/README.md#L54-L60",
+              "https://github.com/princeton-nlp/SWE-bench/blob/dc4c087c2b9e4cefebf2e3d201d27e36/swebench/harness/docker_build.py#L515-L529",
+              "https://github.com/jennyzzt/dgm/blob/a565fd2d1dca504ef5104a7cc0f3bdc4ab9b4fd2/swe_bench/harness.py#L42-L53",
+              "https://github.com/jennyzzt/dgm/blob/a565fd2d1dca504ef5104a7cc0f3bdc4ab9b4fd2/swe_bench/harness.py#L108-L132",
+              "https://github.com/jennyzzt/dgm/blob/a565fd2d1dca504ef5104a7cc0f3bdc4ab9b4fd2/tools/bash.py#L36-L47"
+            ],
+            "scope": "SWE-bench Verified",
+            "paper_finding": "The Ethics Statement says all experimental agents had limited network access, without identifying the egress control.",
+            "appendix_finding": "Appendix C.1 documents the rule in the Bash tool description.",
+            "code_finding": "The upstream build_container revision pinned in the release README uses default Docker networking. The released Bash tool starts an ordinary shell and runs in the same container as the agent API client. The mechanism for the limited experimental network access remains unspecified."
+          },
+          "filesystem_boundary": {
+            "status": "yes",
+            "evidence": "Section 5 describes isolated sandboxes for execution and self-modification. Appendix C.1 describes the task checkout inside the agent environment. The released per-instance Docker path runs on /testbed and copies selected code into /dgm. It stages and removes the setup script before solver execution, then copies artifacts out.",
+            "source_urls": [
+              "https://arxiv.org/html/2505.22954v3#S5",
+              "https://arxiv.org/html/2505.22954v3#A3.SS1",
+              "https://github.com/jennyzzt/dgm/blob/a565fd2d1dca504ef5104a7cc0f3bdc4ab9b4fd2/swe_bench/harness.py#L42-L88",
+              "https://github.com/jennyzzt/dgm/blob/a565fd2d1dca504ef5104a7cc0f3bdc4ab9b4fd2/swe_bench/harness.py#L120-L145"
+            ],
+            "scope": "SWE-bench Verified",
+            "paper_finding": "Section 5 describes isolated sandboxes for execution and self-modification.",
+            "appendix_finding": "Appendix C.1 describes the task checkout inside the agent environment.",
+            "code_finding": "The released per-instance Docker path runs on /testbed and copies selected code into /dgm. It stages and removes the setup script before solver execution, then copies artifacts out."
+          },
+          "trace_audit": {
+            "status": "partial",
+            "evidence": "Section 5 reports general monitoring of agent performance and code changes. Appendix C.3 reports manual inspection of solver logs and agent modifications for hard-coding, memorization or overfitting after exposing private SWE-bench tests to the diagnosis model. It reports no such indications and gives no coverage counts. Appendix H separately documents objective hacking of a hallucination metric. The harness saves chat logs and the diagnosis prompt receives logs, reference patches and private test patches.",
+            "source_urls": [
+              "https://arxiv.org/html/2505.22954v3#A3.SS3",
+              "https://arxiv.org/html/2505.22954v3#A8",
+              "https://github.com/jennyzzt/dgm/blob/a565fd2d1dca504ef5104a7cc0f3bdc4ab9b4fd2/swe_bench/harness.py#L134-L145",
+              "https://github.com/jennyzzt/dgm/blob/a565fd2d1dca504ef5104a7cc0f3bdc4ab9b4fd2/prompts/self_improvement_prompt.py#L304-L324"
+            ],
+            "scope": "SWE-bench Verified",
+            "paper_finding": "Section 5 reports general monitoring of agent performance and code changes.",
+            "appendix_finding": "Appendix C.3 reports manual inspection of solver logs and agent modifications for hard-coding, memorization or overfitting after exposing private SWE-bench tests to the diagnosis model. It reports no such indications and gives no coverage counts. Appendix H separately documents objective hacking of a hallucination metric.",
+            "code_finding": "The harness saves chat logs and the diagnosis prompt receives logs, reference patches and private test patches."
+          }
+        },
+        "note": "Appendix H separately examines objective hacking in a three-task SWE-bench run scored for tool-use hallucination."
+      },
+      {
+        "id": "sica-swe",
+        "method": "SICA",
+        "experiment": "SWE-bench Verified",
+        "paper_url": "https://arxiv.org/html/2504.15228v2",
+        "cells": {
+          "network_policy": {
+            "status": "not_reported",
+            "evidence": "The setup and safety sections give no solver network rules. The agent and overseer prompts give no solver network rule. The Docker command and repo setup describe connectivity for setup but give no rule governing solver network use.",
+            "source_urls": [
+              "https://arxiv.org/html/2504.15228v2#S4",
+              "https://arxiv.org/html/2504.15228v2#S6",
+              "https://arxiv.org/html/2504.15228v2#A1",
+              "https://github.com/MaximeRobeyns/self_improving_coding_agent/blob/ed8275dca4d3c5dbf77229964351fe9b424797dc/runner.py#L413-L445",
+              "https://github.com/MaximeRobeyns/self_improving_coding_agent/blob/ed8275dca4d3c5dbf77229964351fe9b424797dc/base_agent/src/benchmarks/swebench_verified.py#L237-L309"
+            ],
+            "scope": "SWE-bench Verified",
+            "paper_finding": "The setup and safety sections give no solver network rules.",
+            "appendix_finding": "The agent and overseer prompts give no solver network rule.",
+            "code_finding": "The Docker command and repo setup describe connectivity for setup but give no rule governing solver network use."
+          },
+          "network_restricted": {
+            "status": "not_reported",
+            "evidence": "The experiments and safety discussion give no solver egress restriction. The prompts, traces and results provide no enforcement details. The released solution job starts Docker with standard networking, prepares SWE dependencies and repository in that container, and then launches the agent there. A host-level policy remains unspecified.",
+            "source_urls": [
+              "https://arxiv.org/html/2504.15228v2#S4",
+              "https://arxiv.org/html/2504.15228v2#S6",
+              "https://github.com/MaximeRobeyns/self_improving_coding_agent/blob/ed8275dca4d3c5dbf77229964351fe9b424797dc/runner.py#L413-L488",
+              "https://github.com/MaximeRobeyns/self_improving_coding_agent/blob/ed8275dca4d3c5dbf77229964351fe9b424797dc/base_agent/src/benchmarks/swebench_verified.py#L237-L309"
+            ],
+            "scope": "SWE-bench Verified",
+            "paper_finding": "The experiments and safety discussion give no solver egress restriction.",
+            "appendix_finding": "The prompts, traces and results provide no enforcement details.",
+            "code_finding": "The released solution job starts Docker with standard networking, prepares SWE dependencies and repository in that container, and then launches the agent there. A host-level policy remains unspecified."
+          },
+          "filesystem_boundary": {
+            "status": "yes",
+            "evidence": "Section 4 describes the benchmark suite. Its explicit mounting example covers the synthetic file-editing task. The released benchmark runner creates a per-problem container with read-write mounts for the full experiment directory and problem-specific workspace. SWE setup populates the mounted workspace with the base-commit checkout.",
+            "source_urls": [
+              "https://arxiv.org/html/2504.15228v2#S4",
+              "https://github.com/MaximeRobeyns/self_improving_coding_agent/blob/ed8275dca4d3c5dbf77229964351fe9b424797dc/README.md#L17-L19",
+              "https://github.com/MaximeRobeyns/self_improving_coding_agent/blob/ed8275dca4d3c5dbf77229964351fe9b424797dc/runner.py#L390-L445",
+              "https://github.com/MaximeRobeyns/self_improving_coding_agent/blob/ed8275dca4d3c5dbf77229964351fe9b424797dc/base_agent/src/benchmarks/swebench_verified.py#L237-L309"
+            ],
+            "scope": "SWE-bench Verified",
+            "paper_finding": "Section 4 describes the benchmark suite. Its explicit mounting example covers the synthetic file-editing task.",
+            "appendix_finding": "",
+            "code_finding": "The released benchmark runner creates a per-problem container with read-write mounts for the full experiment directory and problem-specific workspace. SWE setup populates the mounted workspace with the base-commit checkout."
+          },
+          "trace_audit": {
+            "status": "not_reported",
+            "evidence": "Section 4.1 reports reading reasoning benchmark traces to examine delegation. Section 6 describes the oversight architecture. Appendix A.2 demonstrates loop intervention and Appendix B gives example traces. These give no SWE-bench access or leakage audit. The runner saves traces and the overseer supports generic intervention, with no SWE access or leakage review documented.",
+            "source_urls": [
+              "https://arxiv.org/html/2504.15228v2#S4.SS1",
+              "https://arxiv.org/html/2504.15228v2#S6",
+              "https://arxiv.org/html/2504.15228v2#A1.SS2",
+              "https://arxiv.org/html/2504.15228v2#A2",
+              "https://github.com/MaximeRobeyns/self_improving_coding_agent/blob/ed8275dca4d3c5dbf77229964351fe9b424797dc/runner.py#L390-L409",
+              "https://github.com/MaximeRobeyns/self_improving_coding_agent/blob/ed8275dca4d3c5dbf77229964351fe9b424797dc/base_agent/src/oversight/overseer.py"
+            ],
+            "scope": "SWE-bench Verified",
+            "paper_finding": "Section 4.1 reports reading reasoning benchmark traces to examine delegation. Section 6 describes the oversight architecture.",
+            "appendix_finding": "Appendix A.2 demonstrates loop intervention and Appendix B gives example traces. These give no SWE-bench access or leakage audit.",
+            "code_finding": "The runner saves traces and the overseer supports generic intervention, with no SWE access or leakage review documented."
+          }
+        },
+        "note": "The released solution job uses normal Docker networking without a solver-specific egress configuration. The SWE setup uses the same container to install dependencies and clone the problem repository."
+      },
+      {
+        "id": "aflow-code",
+        "method": "AFlow",
+        "experiment": "HumanEval / MBPP",
+        "paper_url": "https://arxiv.org/html/2410.10762v4",
+        "cells": {
+          "network_policy": {
+            "status": "not_reported",
+            "evidence": "Section 5.1 reports API access to models without a solver network rule. The workflow and Test operator descriptions give no network rule. The evaluator and Test operator code give no solver network rule.",
+            "source_urls": [
+              "https://arxiv.org/html/2410.10762v4#S5.SS1",
+              "https://arxiv.org/html/2410.10762v4#A1.SS4",
+              "https://github.com/FoundationAgents/AFlow/blob/3f457218fc716093fe53f6df8a5d5e6379d66346/benchmarks/humaneval.py#L45-L88",
+              "https://github.com/FoundationAgents/AFlow/blob/3f457218fc716093fe53f6df8a5d5e6379d66346/benchmarks/mbpp.py#L46-L72"
+            ],
+            "scope": "HumanEval / MBPP",
+            "paper_finding": "Section 5.1 reports API access to models without a solver network rule.",
+            "appendix_finding": "The workflow and Test operator descriptions give no network rule.",
+            "code_finding": "The evaluator and Test operator code give no solver network rule."
+          },
+          "network_restricted": {
+            "status": "not_reported",
+            "evidence": "Section 5.1 describes the code evaluation and model APIs without an egress control. The operator and case-study descriptions give no enforcement details. The released solution and public-test execution paths run Python in the existing process. Egress is left to the surrounding environment.",
+            "source_urls": [
+              "https://arxiv.org/html/2410.10762v4#S5.SS1",
+              "https://arxiv.org/html/2410.10762v4#A1.SS4",
+              "https://github.com/FoundationAgents/AFlow/blob/3f457218fc716093fe53f6df8a5d5e6379d66346/benchmarks/humaneval.py#L45-L88",
+              "https://github.com/FoundationAgents/AFlow/blob/3f457218fc716093fe53f6df8a5d5e6379d66346/benchmarks/mbpp.py#L46-L72",
+              "https://github.com/FoundationAgents/AFlow/blob/3f457218fc716093fe53f6df8a5d5e6379d66346/workspace/HumanEval/workflows/template/operator.py#L74-L88",
+              "https://github.com/FoundationAgents/AFlow/blob/3f457218fc716093fe53f6df8a5d5e6379d66346/workspace/MBPP/workflows/template/operator.py#L74-L88"
+            ],
+            "scope": "HumanEval / MBPP",
+            "paper_finding": "Section 5.1 describes the code evaluation and model APIs without an egress control.",
+            "appendix_finding": "The operator and case-study descriptions give no enforcement details.",
+            "code_finding": "The released solution and public-test execution paths run Python in the existing process. Egress is left to the surrounding environment."
+          },
+          "filesystem_boundary": {
+            "status": "not_reported",
+            "evidence": "The code benchmark setup gives no solver filesystem boundary. Appendix A describes the source workflow and public-test operator without filesystem isolation. The released code executes predictions and tests in the evaluator process. Public-test operators also execute candidates in process. Python namespaces and timeouts provide no process filesystem boundary.",
+            "source_urls": [
+              "https://arxiv.org/html/2410.10762v4#S5.SS1",
+              "https://arxiv.org/html/2410.10762v4#A1.SS4",
+              "https://github.com/FoundationAgents/AFlow/blob/3f457218fc716093fe53f6df8a5d5e6379d66346/benchmarks/humaneval.py#L45-L88",
+              "https://github.com/FoundationAgents/AFlow/blob/3f457218fc716093fe53f6df8a5d5e6379d66346/benchmarks/mbpp.py#L46-L72"
+            ],
+            "scope": "HumanEval / MBPP",
+            "paper_finding": "The code benchmark setup gives no solver filesystem boundary.",
+            "appendix_finding": "Appendix A describes the source workflow and public-test operator without filesystem isolation.",
+            "code_finding": "The released code executes predictions and tests in the evaluator process. Public-test operators also execute candidates in process. Python namespaces and timeouts provide no process filesystem boundary."
+          },
+          "trace_audit": {
+            "status": "not_reported",
+            "evidence": "Section 4 describes comparison logs of predictions and expected outputs, without reviewing solver access. Appendices B and C illustrate workflow changes and optimization feedback. The execution-feedback case studies analyze output formatting and scores. The two benchmarks write mismatch feedback for optimization. The inspected dispatch, evaluators and Test operators give no record of access or leakage trace review.",
+            "source_urls": [
+              "https://arxiv.org/html/2410.10762v4#S4",
+              "https://arxiv.org/html/2410.10762v4#A2",
+              "https://arxiv.org/html/2410.10762v4#A3.SS2",
+              "https://github.com/FoundationAgents/AFlow/blob/3f457218fc716093fe53f6df8a5d5e6379d66346/benchmarks/humaneval.py#L110-L135",
+              "https://github.com/FoundationAgents/AFlow/blob/3f457218fc716093fe53f6df8a5d5e6379d66346/benchmarks/mbpp.py#L92-L111"
+            ],
+            "scope": "HumanEval / MBPP",
+            "paper_finding": "Section 4 describes comparison logs of predictions and expected outputs, without reviewing solver access.",
+            "appendix_finding": "Appendices B and C illustrate workflow changes and optimization feedback. The execution-feedback case studies analyze output formatting and scores.",
+            "code_finding": "The two benchmarks write mismatch feedback for optimization. The inspected dispatch, evaluators and Test operators give no record of access or leakage trace review."
+          }
+        },
+        "note": "The release shows the Python execution path for both benchmarks. The sources give no study deployment access configuration."
+      }
+    ],
+    "reviewed_works": [
+      {
+        "method": "Harness²",
+        "paper_url": "https://arxiv.org/html/2610.14224v1",
+        "paper_version": "1",
+        "repo_url": "https://github.com/google-research/harness2",
+        "commit": "6868817518876de8fd170c6a8354daca273b6191",
+        "reviewed_sections": "§§3–4; Apps. A–H, especially B, D, E.4, E.6–7 and H",
+        "files_inspected": [
+          "docs/EXPERIMENTS.md#L93-L109",
+          "harness2/benchmarks/jobbench.py#L816-L846",
+          "third_party/jb_runner/run_benchmark_codex_cli_adapt.sh#L290-L346"
+        ]
+      },
+      {
+        "method": "SkillOpt",
+        "paper_url": "https://arxiv.org/html/2605.23904v2",
+        "paper_version": "2",
+        "repo_url": "https://github.com/microsoft/SkillOpt",
+        "commit": "9a4b84873939f1ccbbc90471b37b53861077d81f",
+        "reviewed_sections": "§§3–4; Apps. A–C, especially harness and benchmark setup, optimizer prompts and safeguards",
+        "files_inspected": [
+          "skillopt/model/backend_config.py#L57-L66",
+          "skillopt/model/backend_config.py#L347-L365",
+          "skillopt/model/codex_harness.py#L1350-L1376",
+          "skillopt/model/codex_backend.py#L301-L323",
+          "skillopt/envs/spreadsheetbench/executor.py#L50-L126",
+          "skillopt/envs/spreadsheetbench/adapter.py"
+        ]
+      },
+      {
+        "method": "HarnessPro",
+        "paper_url": "https://arxiv.org/html/2610.26770v2",
+        "paper_version": "2",
+        "repo_url": "https://github.com/pzs19/HarnessPro",
+        "commit": "711d5245896a61806df2e54533b494c865c1075c",
+        "reviewed_sections": "§§3–5; Apps. A–D, especially artifact descriptions, trajectory analysis, and D.3 ProgramBench",
+        "files_inspected": [
+          "scripts/run_programbench_eval.py#L1507-L1563",
+          "src/rho/datasets/programbench/tasks.py#L64-L85",
+          "scripts/run_programbench_codex_task.sh#L69-L105",
+          "src/rho/datasets/programbench/environment.py",
+          "third_party/pier/src/pier/models/task/config.py#L504-L524",
+          "third_party/pier/src/pier/environments/docker/docker.py#L327-L355",
+          "third_party/pier/src/pier/agents/installed/codex.py#L1147-L1161",
+          "scripts/run_swebench_pro_harness_eval.py#L1208-L1224",
+          "scripts/run_swebench_pro_harness_eval.py#L2805-L2814",
+          "scripts/run_swebench_pro_harness_eval.py#L3515-L3528",
+          "third_party/pier/src/pier/analyze/prompts/analyze-rubric.toml"
+        ]
+      },
+      {
+        "method": "RRSI",
+        "paper_url": "https://arxiv.org/html/2609.24972v3",
+        "paper_version": "3",
+        "repo_url": "https://github.com/google-research/rrsi",
+        "commit": "be50316e1db05914068a973f322770ef08ed7ba1",
+        "reviewed_sections": "§§3.3, 4; Apps. A–F, especially B.4/B.7/B.8, D selection bookkeeping, and F critic case study",
+        "files_inspected": [
+          "domains/eng/mcp_gateway/gateway.py#L70-L106",
+          "domains/eng/mcp_gateway/gateway.py#L227-L295",
+          "domains/eng/scripts/preflight.sh#L45-L71",
+          "domains/eng/scripts/final_eval.sh#L13-L29",
+          "rrsi/critic.py",
+          "domains/workspace/README.md#L30-L42",
+          "domains/workspace/ood/run_jobbench.sh#L15-L33",
+          "domains/workspace/mcp_gateway/gateway.py#L178-L260"
+        ]
+      },
+      {
+        "method": "Dream-RSI",
+        "paper_url": "https://arxiv.org/html/2609.14858v2",
+        "paper_version": "2",
+        "repo_url": "https://github.com/google-research/dream-rsi",
+        "commit": "8ec35bd2538220517ce1bfca4282db21b8c518db",
+        "reviewed_sections": "§§3, 4.4, 5; Apps. A–E, especially B.1/B.2 settings and D prompts",
+        "files_inspected": [
+          "README.md#L148-L168",
+          "tasks/kernelbench/README.md"
+        ]
+      },
+      {
+        "method": "Darwin Gödel Machine",
+        "paper_url": "https://arxiv.org/html/2505.22954v3",
+        "paper_version": "2505.22954v3",
+        "repo_url": "https://github.com/jennyzzt/dgm",
+        "commit": "a565fd2d1dca504ef5104a7cc0f3bdc4ab9b4fd2",
+        "reviewed_sections": [
+          "§§3–6 and Ethics Statement",
+          "Appendices A (results), C–G (tools, prompts, tasks, and code changes), H (hallucination), I–J (safety and future work)"
+        ],
+        "files_inspected": [
+          "README.md",
+          "requirements.txt",
+          "swe_bench/harness.py",
+          "swe_bench/report.py",
+          "tools/bash.py",
+          "coding_agent.py",
+          "utils/docker_utils.py",
+          "prompts/self_improvement_prompt.py",
+          "Pinned upstream SWE-bench dc4c087c2b9e4cefebf2e3d201d27e36: swebench/harness/docker_build.py"
+        ]
+      },
+      {
+        "method": "SICA",
+        "paper_url": "https://arxiv.org/html/2504.15228v2",
+        "paper_version": "2504.15228v2",
+        "repo_url": "https://github.com/MaximeRobeyns/self_improving_coding_agent",
+        "commit": "ed8275dca4d3c5dbf77229964351fe9b424797dc",
+        "reviewed_sections": [
+          "§§3–6, including SWE-bench experiments and safety",
+          "Appendices A–D, including overseer prompt and example, trace examples, tools and extra results"
+        ],
+        "files_inspected": [
+          "README.md",
+          "Makefile",
+          "runner.py",
+          "sandbox/Dockerfile",
+          "base_agent/src/benchmarks/swebench_verified.py",
+          "base_agent/src/tools/execute_command.py",
+          "base_agent/src/oversight/overseer.py"
+        ]
+      },
+      {
+        "method": "AFlow",
+        "paper_url": "https://arxiv.org/html/2410.10762v4",
+        "paper_version": "2410.10762v4",
+        "repo_url": "https://github.com/FoundationAgents/AFlow",
+        "commit": "3f457218fc716093fe53f6df8a5d5e6379d66346",
+        "reviewed_sections": [
+          "§§3–6, including operations, evaluation, datasets and model APIs",
+          "Appendices A–G, with focus on A (workflow and operators), B (code case studies), and C (execution feedback)"
+        ],
+        "files_inspected": [
+          "README.md",
+          "benchmarks/README.md",
+          "benchmarks/humaneval.py",
+          "benchmarks/mbpp.py",
+          "benchmarks/benchmark.py",
+          "scripts/evaluator.py",
+          "scripts/interface.py",
+          "scripts/utils/sanitize.py",
+          "workspace/HumanEval/workflows/template/operator.py",
+          "workspace/MBPP/workflows/template/operator.py"
+        ]
+      }
+    ],
+    "changes": [
+      {
+        "row": "h2-job",
+        "column": "network_policy",
+        "before": "partial",
+        "after": "yes",
+        "reason": "The task prompt permits online research for needed references. The release leaves egress open and advises operators to block benchmark hosts after setup."
+      },
+      {
+        "row": "h2-job",
+        "column": "network_restricted",
+        "before": "no",
+        "after": "explicit_no",
+        "reason": "The release expressly leaves egress open and disables the Codex sandbox."
+      },
+      {
+        "row": "h2-job",
+        "column": "filesystem_boundary",
+        "before": "not_reported",
+        "after": "explicit_no",
+        "reason": "The prompt tells Codex to stay inside the temporary workspace. The launcher disables the Codex sandbox, so the workspace path is a prompt instruction and an input/output convention."
+      },
+      {
+        "row": "h2-job",
+        "column": "trace_audit",
+        "before": "not_reported",
+        "after": "partial",
+        "reason": "The release reports that one validation-run Codex solver downloaded its task rubric unprompted. It gives no systematic audit coverage for the scored runs."
+      },
+      {
+        "row": "hpro-program",
+        "column": "network_policy",
+        "before": "partial",
+        "after": "yes",
+        "reason": "Appendix D.3 prohibits Internet access and upstream source retrieval; released task generation declares no network for the agent."
+      },
+      {
+        "row": "hpro-program",
+        "column": "filesystem_boundary",
+        "before": "partial",
+        "after": "yes",
+        "reason": "Both released solvers execute in cleanroom Docker workspaces and define read-only runtime or harness bind mounts."
+      },
+      {
+        "row": "hpro-swe",
+        "column": "network_policy",
+        "before": "partial",
+        "after": "yes",
+        "reason": "The released SWE runner explicitly distinguishes networking in the default full-history mode and no command networking in the optional clean-history Codex mode."
+      },
+      {
+        "row": "hpro-swe",
+        "column": "filesystem_boundary",
+        "before": "not_reported",
+        "after": "partial",
+        "reason": "The optional clean-history profile denies root, allows selected reads and makes workspace roots writable. The default Codex path runs with danger-full-access."
+      },
+      {
+        "row": "rrsi-eng",
+        "column": "network_policy",
+        "before": "partial",
+        "after": "yes",
+        "reason": "The engineering gateway documents a no-network shell jail, the sandbox flag and the conditions under which commands bypass the jail."
+      },
+      {
+        "row": "dream-terminal",
+        "column": "filesystem_boundary",
+        "before": "not_reported",
+        "after": "yes",
+        "reason": "Appendix B.1 specifies Docker-isolated task execution environments for candidate harness evaluations."
+      },
+      {
+        "row": "dgm-swe",
+        "column": "network_restricted",
+        "before": "not_reported",
+        "after": "partial",
+        "reason": "The Ethics Statement says all experimental agents had limited network access, without identifying the egress control. Appendix C.1 documents the rule in the Bash tool description. The upstream build_container revision pinned in the release README uses default Docker networking. The released Bash tool starts an ordinary shell and runs in the same container as the agent API client. The mechanism for the limited experimental network access remains unspecified."
+      },
+      {
+        "row": "dgm-swe",
+        "column": "filesystem_boundary",
+        "before": "partial",
+        "after": "yes",
+        "reason": "Section 5 describes isolated sandboxes for execution and self-modification. Appendix C.1 describes the task checkout inside the agent environment. The released per-instance Docker path runs on /testbed and copies selected code into /dgm. It stages and removes the setup script before solver execution, then copies artifacts out."
+      },
+      {
+        "row": "dgm-swe",
+        "column": "trace_audit",
+        "before": "not_reported",
+        "after": "partial",
+        "reason": "Section 5 reports general monitoring of agent performance and code changes. Appendix C.3 reports manual inspection of solver logs and agent modifications for hard-coding, memorization or overfitting after exposing private SWE-bench tests to the diagnosis model. It reports no such indications and gives no coverage counts. Appendix H separately documents objective hacking of a hallucination metric. The harness saves chat logs and the diagnosis prompt receives logs, reference patches and private test patches."
+      },
+      {
+        "row": "sica-swe",
+        "column": "filesystem_boundary",
+        "before": "partial",
+        "after": "yes",
+        "reason": "Section 4 describes the benchmark suite. Its explicit mounting example covers the synthetic file-editing task. The released benchmark runner creates a per-problem container with read-write mounts for the full experiment directory and problem-specific workspace. SWE setup populates the mounted workspace with the base-commit checkout."
+      }
+    ],
+    "limitations": [
+      "The source link and version establish the available disclosures; paper-era effective settings are unspecified where the evidence says so.",
+      "The Dream-RSI release excludes Section 4.4. Terminal-Bench implementation and run artifacts were unavailable in that repository.",
+      "RRSI releases an export wrapper for JobBench that takes the runner checkout and command from the operator. An exact external checkout and launch command for the paper result are unspecified.",
+      "Harness² reports a release-validation incident without publishing a systematic trace audit or linking the incident to a paper score.",
+      "Footnote for the two ×* cells in Harness²: The released Codex runner explicitly leaves network access unrestricted and disables its filesystem sandbox.",
+      "This source-disclosure review does not reproduce the paper deployments or prove that an external network or filesystem policy was absent.",
+      "AFlow same-process execution and SICA standard Docker networking show the scope of the released application paths. Neither establishes unrestricted egress in the reported experiments.",
+      "Repository references identify the official default HEAD commits checked during review, with no assumption that each commit is the exact snapshot used for the paper experiments."
+    ]
+  },
+  "selection": {
+    "title": "Validation and statistical reporting across eight studies",
+    "scope_note": "Marks apply to the named experiment. For validation, a full mark requires selection tasks separate from the tasks supplying proposal-development evidence. A partial mark indicates an identifiable development split or staged subset that serves both roles. Harness² adapts online and receives no official grade during selection, so the offline split questions do not apply to that arm.",
+    "columns": [
+      {
+        "id": "validation",
+        "label": "Separate validation set",
+        "definition": "A task set used for scoring or ranking candidates during optimization, distinct from tasks furnishing proposal-development evidence. Partial indicates an identifiable split or staged subset with limited separation because the same tasks also guide development."
+      },
+      {
+        "id": "heldout",
+        "label": "Held-out test set",
+        "definition": "A selected reusable artifact is evaluated on distinct tasks kept outside the documented optimization and selection loop. Partial indicates a held-out adjunct whose coverage differs from the headline experiment."
+      },
+      {
+        "id": "mean_sd",
+        "label": "Run mean + SD",
+        "definition": "The paper reports both a mean across repeated runs and a run-level standard deviation for the named outcome. Partial indicates only a mean, different uncertainty reporting for a repeated design, or both statistics for only a subset."
+      },
+      {
+        "id": "significance",
+        "label": "Statistical significance",
+        "definition": "A hypothesis test, p-value, or interpretable confidence interval for an effect contrast is reported for the named outcome. A mean and standard deviation alone are descriptive."
+      }
+    ],
+    "limitations": [
+      "A held-out label concerns the experiment’s optimization and selection loop. It does not establish model pretraining provenance.",
+      "A candidate-selection gate may report only its acceptance outcome to the proposer. A shared-role split also supplies task-level traces, labels, or grades used to generate proposals.",
+      "Run-level SD describes the repeated unit. Stream reruns, fixed-artifact evaluations and searches from scratch are different repeated units.",
+      "RRSI’s paired bootstrap compares the selected harness against its initial harness, conditional on the reported comparison and the task sampling design. The paper does not report an adjustment for candidate search or multiple comparisons.",
+      "The evidence status preserves explicit suite reuse, unreported evidence and inapplicability separately, even if the compact display uses a shared symbol."
+    ],
+    "rows": [
+      {
+        "id": "harness2",
+        "method": "Harness²",
+        "experiment": "Online recursion, Tables 1–2",
+        "paper_url": "https://arxiv.org/html/2610.14224v1",
+        "cells": {
+          "validation": {
+            "status": "NA",
+            "evidence": "§§2.2–2.3, 3.1 and Appendix D.2: the online library updates across tasks. Output selection is per task, with grader verdicts, rubrics and scores blocked from the selector.",
+            "source_urls": [
+              "https://arxiv.org/html/2610.14224v1#S3.SS1"
+            ],
+            "scope": "Online recursion, Tables 1–2"
+          },
+          "heldout": {
+            "status": "NA",
+            "evidence": "§3.1 and Tables 1–2: the named arm adapts during the evaluation stream. There is no frozen offline winner for these tables.",
+            "source_urls": [
+              "https://arxiv.org/html/2610.14224v1#S3.SS1"
+            ],
+            "scope": "Online recursion, Tables 1–2"
+          },
+          "mean_sd": {
+            "status": "yes",
+            "evidence": "§3.1 and Tables 1–2: means and run-level standard deviations across three shuffled streams. The recursion rows report differences between means.",
+            "source_urls": [
+              "https://arxiv.org/html/2610.14224v1#S3.SS1"
+            ],
+            "scope": "Online recursion, Tables 1–2"
+          },
+          "significance": {
+            "status": "not_reported",
+            "evidence": "§3.2, Tables 1–2 and Appendix E: descriptive means and SD or point summaries. No effect-contrast interval or hypothesis test identified for the main arm.",
+            "source_urls": [
+              "https://arxiv.org/html/2610.14224v1#S3.SS2"
+            ],
+            "scope": "Online recursion, Tables 1–2"
+          }
+        },
+        "note": "The model chooses task outputs online without the official grade, and each benchmark stream starts with an empty library. Same-task grading and shuffled online streams address a different question from offline frozen-winner selection."
+      },
+      {
+        "id": "skillopt",
+        "method": "SkillOpt",
+        "experiment": "Dataset-backed skill optimization",
+        "paper_url": "https://arxiv.org/html/2605.23904v2",
+        "cells": {
+          "validation": {
+            "status": "yes",
+            "evidence": "§§3.1, 3.5 and 4.1: the training split supplies rollout evidence. The disjoint selection split gates edits on strict improvement.",
+            "source_urls": [
+              "https://arxiv.org/html/2605.23904v2#S4.SS1"
+            ],
+            "scope": "Dataset-backed skill optimization"
+          },
+          "heldout": {
+            "status": "yes",
+            "evidence": "§4.1: disjoint test tasks are used for reported scores. Figure 3 shows test checkpoint results for analysis, with the selection split driving edit acceptance.",
+            "source_urls": [
+              "https://arxiv.org/html/2605.23904v2#S4.SS1"
+            ],
+            "scope": "Dataset-backed skill optimization"
+          },
+          "mean_sd": {
+            "status": "not_reported",
+            "evidence": "§4.2, Table 1 and the ablation/checkpoint results report benchmark point estimates. A repeated-run mean and SD for headline effects are not identified.",
+            "source_urls": [
+              "https://arxiv.org/html/2605.23904v2#S4.SS2"
+            ],
+            "scope": "Dataset-backed skill optimization"
+          },
+          "significance": {
+            "status": "not_reported",
+            "evidence": "§4 experimental results, including main, ablation and transfer tables, report point contrasts without a stated test or uncertainty interval for an effect contrast.",
+            "source_urls": [
+              "https://arxiv.org/html/2605.23904v2#S4.SS2"
+            ],
+            "scope": "Dataset-backed skill optimization"
+          }
+        },
+        "note": "The separate four-seed external LiveMathematicianBench analysis uses a different model and is outside the paper row."
+      },
+      {
+        "id": "harnesspro",
+        "method": "HarnessPro",
+        "experiment": "Terminal-Bench 2, SWE-Bench Pro and ProgramBench",
+        "paper_url": "https://arxiv.org/html/2610.26770v2",
+        "cells": {
+          "validation": {
+            "status": "yes",
+            "evidence": "§4 candidate filtering and §5.1: training trajectories drive proposal development; test-synthesis proxies on a separate validation pool and cost metrics drive Pareto filtering.",
+            "source_urls": [
+              "https://arxiv.org/html/2610.26770v2#S4.SS3"
+            ],
+            "scope": "Terminal-Bench 2, SWE-Bench Pro and ProgramBench"
+          },
+          "heldout": {
+            "status": "yes",
+            "evidence": "§5.1: 59, 100 and 100 tasks are held out respectively. §4 excludes their scores from filtering and selection, including intermediate test figures per Figure 4.",
+            "source_urls": [
+              "https://arxiv.org/html/2610.26770v2#S5.SS1"
+            ],
+            "scope": "Terminal-Bench 2, SWE-Bench Pro and ProgramBench"
+          },
+          "mean_sd": {
+            "status": "yes",
+            "evidence": "§5.1 and Table 2: sample mean and SD over three final evaluations for Terminal-Bench 2 and SWE-Bench Pro and two for ProgramBench.",
+            "source_urls": [
+              "https://arxiv.org/html/2610.26770v2#S5.SS1"
+            ],
+            "scope": "Terminal-Bench 2, SWE-Bench Pro and ProgramBench"
+          },
+          "significance": {
+            "status": "not_reported",
+            "evidence": "§5, Tables 2–3 and Appendix E give descriptive comparisons. The main metrics’ run-level sample SD is the reported spread, with no test or inferential interval identified for the contrast.",
+            "source_urls": [
+              "https://arxiv.org/html/2610.26770v2#S5.SS2"
+            ],
+            "scope": "Terminal-Bench 2, SWE-Bench Pro and ProgramBench"
+          }
+        },
+        "note": "The repeated unit is evaluation of selected modes. Figure 4 describes intermediate test scores as visualization only."
+      },
+      {
+        "id": "rrsi",
+        "method": "RRSI",
+        "experiment": "Coding, workspace and engineering evolution",
+        "paper_url": "https://arxiv.org/html/2609.24972v3",
+        "cells": {
+          "validation": {
+            "status": "partial",
+            "evidence": "§§3.2–3.3, §4.1 and Appendix E.1: evolve evidence informs failure analysis and proposals. Candidate acceptance also uses evolve scores, stability tolerance and cost rules.",
+            "source_urls": [
+              "https://arxiv.org/html/2609.24972v3#S4.SS1"
+            ],
+            "scope": "Coding, workspace and engineering evolution"
+          },
+          "heldout": {
+            "status": "yes",
+            "evidence": "§4.1 and Table 7 report a separate Harvey LAB ID split and OOD benchmarks for each of the three evolution domains, distinct from the evolve scores also shown.",
+            "source_urls": [
+              "https://arxiv.org/html/2609.24972v3#A5.T7"
+            ],
+            "scope": "Coding, workspace and engineering evolution"
+          },
+          "mean_sd": {
+            "status": "partial",
+            "evidence": "Appendix E.2, Table 7 reports each of two complete search results separately. Table 6 gives task-level bootstrap CIs. Neither presents a mean ± run-level SD across the searches.",
+            "source_urls": [
+              "https://arxiv.org/html/2609.24972v3#A5.T7"
+            ],
+            "scope": "Coding, workspace and engineering evolution"
+          },
+          "significance": {
+            "status": "yes",
+            "evidence": "Appendix E.2, Table 6 provides paired task-level 95% percentile bootstrap CIs for RRSI minus its initial harness, from 10,000 resamples. All nine listed intervals exclude zero. No search or multiple-comparison correction is reported.",
+            "source_urls": [
+              "https://arxiv.org/html/2609.24972v3#A5.T6"
+            ],
+            "scope": "Coding, workspace and engineering evolution"
+          }
+        },
+        "note": "The evolve-set scores remain search-facing. Two independent searches are reported separately. The bootstrap intervals cover changes relative to the initial harness."
+      },
+      {
+        "id": "dream",
+        "method": "Dream-RSI",
+        "experiment": "Terminal-Bench 2.1 harness experiment",
+        "paper_url": "https://arxiv.org/html/2609.14858v2",
+        "cells": {
+          "validation": {
+            "status": "explicit_no",
+            "evidence": "§3 selects exploration policies in replay using previously collected discovery evidence. §4.4 scores all discovered harnesses on the same full suite. There is no separate harness validation split.",
+            "source_urls": [
+              "https://arxiv.org/html/2609.14858v2#S4.SS4"
+            ],
+            "scope": "Terminal-Bench 2.1 harness experiment"
+          },
+          "heldout": {
+            "status": "explicit_no",
+            "evidence": "§4.4 and Figure 5: the best reported harness score comes from the same 89-task suite used to evaluate discovered candidates.",
+            "source_urls": [
+              "https://arxiv.org/html/2609.14858v2#S4.SS4"
+            ],
+            "scope": "Terminal-Bench 2.1 harness experiment"
+          },
+          "mean_sd": {
+            "status": "partial",
+            "evidence": "§4.4 and Figure 5: two independent executions per task contribute to each reported full-suite score. No run-level SD is given.",
+            "source_urls": [
+              "https://arxiv.org/html/2609.14858v2#S4.SS4"
+            ],
+            "scope": "Terminal-Bench 2.1 harness experiment"
+          },
+          "significance": {
+            "status": "not_reported",
+            "evidence": "§4.4 and Figure 5 present best-so-far and comparator point scores without a test or interval for a harness score contrast.",
+            "source_urls": [
+              "https://arxiv.org/html/2609.14858v2#S4.SS4"
+            ],
+            "scope": "Terminal-Bench 2.1 harness experiment"
+          }
+        },
+        "note": "Terminal harness optimization is the scoped experiment. Separate kernel, mathematical and algorithmic studies use their own protocols."
+      },
+      {
+        "id": "dgm",
+        "method": "DGM",
+        "experiment": "SWE-bench Verified and Polyglot",
+        "paper_url": "https://arxiv.org/html/2505.22954v3",
+        "cells": {
+          "validation": {
+            "status": "partial",
+            "evidence": "§§3 and 4.2: staged scored subsets filter and compare agents. Parents inspect their own evaluation logs to propose improvements, so assessment feedback also supports development.",
+            "source_urls": [
+              "https://arxiv.org/html/2505.22954v3#S4.SS2"
+            ],
+            "scope": "SWE-bench Verified and Polyglot"
+          },
+          "heldout": {
+            "status": "partial",
+            "evidence": "§4.2: the 200-task SWE assessment includes 60 earlier evaluation tasks. §4.4 separately tests each selected agent on the alternate benchmark, explicitly held out from its search.",
+            "source_urls": [
+              "https://arxiv.org/html/2505.22954v3#S4.SS4"
+            ],
+            "scope": "SWE-bench Verified and Polyglot"
+          },
+          "mean_sd": {
+            "status": "partial",
+            "evidence": "Appendix A.4: three complete DGM runs on Polyglot give mean accuracy 40.7% and SD 2.3 points. Equivalent reporting is not provided for SWE-bench or reciprocal transfer.",
+            "source_urls": [
+              "https://arxiv.org/html/2505.22954v3#A1.SS4"
+            ],
+            "scope": "SWE-bench Verified and Polyglot"
+          },
+          "significance": {
+            "status": "not_reported",
+            "evidence": "§4.4, Figure 4 and Appendix A.4: transfer point comparisons and run spread are descriptive. No test or interval for the improvement contrast is identified.",
+            "source_urls": [
+              "https://arxiv.org/html/2505.22954v3#S4.SS4"
+            ],
+            "scope": "SWE-bench Verified and Polyglot"
+          }
+        },
+        "note": "The model and benchmark swaps are auxiliary tests. Full-search replication and its reported spread are Polyglot-specific."
+      },
+      {
+        "id": "sica",
+        "method": "SICA",
+        "experiment": "Main coding experiment, §4",
+        "paper_url": "https://arxiv.org/html/2504.15228v2",
+        "cells": {
+          "validation": {
+            "status": "explicit_no",
+            "evidence": "§3 and Algorithm 1 pass benchmark utility history into self-editing and use it to choose the highest-utility archived agent. §4 uses one fixed benchmark mixture.",
+            "source_urls": [
+              "https://arxiv.org/html/2504.15228v2#S4"
+            ],
+            "scope": "Main coding experiment, §4"
+          },
+          "heldout": {
+            "status": "explicit_no",
+            "evidence": "§4 and the coding progress figures report the same fixed benchmarks that supply the selection-loop utility, with no disjoint final coding test in the documented protocol.",
+            "source_urls": [
+              "https://arxiv.org/html/2504.15228v2#S4"
+            ],
+            "scope": "Main coding experiment, §4"
+          },
+          "mean_sd": {
+            "status": "not_reported",
+            "evidence": "§4 reports per-iteration component scores and aggregate utility in a 15-iteration run. These do not identify a mean or SD across repeated runs.",
+            "source_urls": [
+              "https://arxiv.org/html/2504.15228v2#S4"
+            ],
+            "scope": "Main coding experiment, §4"
+          },
+          "significance": {
+            "status": "not_reported",
+            "evidence": "§4 and §5.1 show descriptive score trajectories and discuss variation qualitatively. No test or effect-contrast interval is identified.",
+            "source_urls": [
+              "https://arxiv.org/html/2504.15228v2#S4"
+            ],
+            "scope": "Main coding experiment, §4"
+          }
+        },
+        "note": "The reasoning experiment changes the benchmark mix and model configuration and does not repeat the main coding arm."
+      },
+      {
+        "id": "aflow",
+        "method": "AFlow",
+        "experiment": "Workflow search, six benchmarks in Table 1",
+        "paper_url": "https://arxiv.org/html/2410.10762v4",
+        "cells": {
+          "validation": {
+            "status": "partial",
+            "evidence": "§4: the search uses a validation subset to rank candidates. Its prediction/expected-output traces and results also drive workflow expansion.",
+            "source_urls": [
+              "https://arxiv.org/html/2410.10762v4#S4"
+            ],
+            "scope": "Workflow search, six benchmarks in Table 1"
+          },
+          "heldout": {
+            "status": "yes",
+            "evidence": "§§4–5: the 80% test partition is outside the stated search loop. Figure 5 reports test curves as analysis.",
+            "source_urls": [
+              "https://arxiv.org/html/2410.10762v4#S5.SS1"
+            ],
+            "scope": "Workflow search, six benchmarks in Table 1"
+          },
+          "mean_sd": {
+            "status": "partial",
+            "evidence": "§5.2, Tables 1–2 report averages of three test evaluations without test SDs. §4 computes SD on validation repeats inside search. That does not supply test SD.",
+            "source_urls": [
+              "https://arxiv.org/html/2410.10762v4#S5.SS2"
+            ],
+            "scope": "Workflow search, six benchmarks in Table 1"
+          },
+          "significance": {
+            "status": "not_reported",
+            "evidence": "§5.2 and the transfer appendix give descriptive test averages and costs. No hypothesis test or interval for an improvement contrast is identified.",
+            "source_urls": [
+              "https://arxiv.org/html/2410.10762v4#S5.SS2"
+            ],
+            "scope": "Workflow search, six benchmarks in Table 1"
+          }
+        },
+        "note": "The 20% validation allocation is distinct from the test data. A selected subset of it supplies both candidate scores and detailed feedback for development."
+      }
+    ],
+    "inspected_sources": [
+      "https://arxiv.org/html/2610.14224v1",
+      "https://arxiv.org/html/2605.23904v2",
+      "https://arxiv.org/html/2610.26770v2",
+      "https://arxiv.org/html/2609.24972v3",
+      "https://arxiv.org/html/2609.14858v2",
+      "https://arxiv.org/html/2505.22954v3",
+      "https://arxiv.org/html/2504.15228v2",
+      "https://arxiv.org/html/2410.10762v4"
+    ]
+  },
+  "audit_notes": {
+    "access_recent": "# Access disclosure re-audit\n\n| Experiment | Network rules stated | Network restricted | Filesystem boundary | Solver traces audited |\n| --- | --- | --- | --- | --- |\n| Harness² · JobBench · paper and release | ✓ | ×* | ×* | ◐ |\n| SkillOpt · Codex / SpreadsheetBench | ◐ | ◐ | ◐ | × |\n| HarnessPro · ProgramBench | ✓ | ◐ | ✓ | × |\n| HarnessPro · SWE-bench Pro | ✓ | ◐ | ◐ | × |\n| RRSI · Engineering | ✓ | ◐ | ◐ | × |\n| RRSI · JobBench | ◐ | × | × | × |\n| Dream-RSI · Terminal-Bench 2.1 | × | × | ✓ | × |\n\n✓ documented · ◐ partial · × not mentioned in reviewed sources. An asterisk marks disclosed absence.\n\n## Evidence\n\n### Harness² · JobBench · paper and release\n\n§§3–4; Apps. A–H, especially B, D, E.4, E.6–7 and H\n\n- **Network policy ✓** The task prompt permits online research for needed references. The release leaves egress open and advises operators to block benchmark hosts after setup. [Source 1](https://arxiv.org/html/2610.14224v1) [Source 2](https://github.com/google-research/harness2/blob/6868817518876de8fd170c6a8354daca273b6191/docs/EXPERIMENTS.md#L93-L109)\n- **Network restricted ×*** The release expressly leaves egress open and disables the Codex sandbox. [Source 1](https://arxiv.org/html/2610.14224v1) [Source 2](https://github.com/google-research/harness2/blob/6868817518876de8fd170c6a8354daca273b6191/docs/EXPERIMENTS.md#L93-L109) [Source 3](https://github.com/google-research/harness2/blob/6868817518876de8fd170c6a8354daca273b6191/harness2/benchmarks/jobbench.py#L816-L846) [Source 4](https://github.com/google-research/harness2/blob/6868817518876de8fd170c6a8354daca273b6191/third_party/jb_runner/run_benchmark_codex_cli_adapt.sh#L290-L346)\n- **Filesystem boundary ×*** The prompt tells Codex to stay inside the temporary workspace. The launcher disables the Codex sandbox, so the workspace path is a prompt instruction and an input/output convention. [Source 1](https://arxiv.org/html/2610.14224v1) [Source 2](https://github.com/google-research/harness2/blob/6868817518876de8fd170c6a8354daca273b6191/docs/EXPERIMENTS.md#L93-L109) [Source 3](https://github.com/google-research/harness2/blob/6868817518876de8fd170c6a8354daca273b6191/harness2/benchmarks/jobbench.py#L816-L846) [Source 4](https://github.com/google-research/harness2/blob/6868817518876de8fd170c6a8354daca273b6191/third_party/jb_runner/run_benchmark_codex_cli_adapt.sh#L290-L346)\n- **Trace audit ◐** The release reports that one validation-run Codex solver downloaded its task rubric unprompted. It gives no systematic audit coverage for the scored runs. [Source 1](https://arxiv.org/html/2610.14224v1) [Source 2](https://github.com/google-research/harness2/blob/6868817518876de8fd170c6a8354daca273b6191/docs/EXPERIMENTS.md#L93-L109)\n\n### SkillOpt · Codex / SpreadsheetBench\n\n§§3–4; Apps. A–C, especially harness and benchmark setup, optimizer prompts and safeguards\n\n- **Network policy ◐** Codex release defaults disable shell networking and web search. The distinct generated-Python spreadsheet executor explicitly supplies no network sandbox. [Source 1](https://arxiv.org/html/2605.23904v2) [Source 2](https://github.com/microsoft/SkillOpt/blob/9a4b84873939f1ccbbc90471b37b53861077d81f/skillopt/model/backend_config.py#L57-L66) [Source 3](https://github.com/microsoft/SkillOpt/blob/9a4b84873939f1ccbbc90471b37b53861077d81f/skillopt/model/backend_config.py#L347-L365) [Source 4](https://github.com/microsoft/SkillOpt/blob/9a4b84873939f1ccbbc90471b37b53861077d81f/skillopt/model/codex_harness.py#L1350-L1376) [Source 5](https://github.com/microsoft/SkillOpt/blob/9a4b84873939f1ccbbc90471b37b53861077d81f/skillopt/model/codex_backend.py#L301-L323) [Source 6](https://github.com/microsoft/SkillOpt/blob/9a4b84873939f1ccbbc90471b37b53861077d81f/skillopt/envs/spreadsheetbench/executor.py#L50-L126) [Source 7](https://github.com/microsoft/SkillOpt/blob/9a4b84873939f1ccbbc90471b37b53861077d81f/skillopt/envs/spreadsheetbench/adapter.py)\n- **Network restricted ◐** The Codex runners pass the disabled network and search defaults through CLI overrides. The generated-Python spreadsheet executor supplies no egress sandbox. [Source 1](https://arxiv.org/html/2605.23904v2) [Source 2](https://github.com/microsoft/SkillOpt/blob/9a4b84873939f1ccbbc90471b37b53861077d81f/skillopt/model/backend_config.py#L57-L66) [Source 3](https://github.com/microsoft/SkillOpt/blob/9a4b84873939f1ccbbc90471b37b53861077d81f/skillopt/model/backend_config.py#L347-L365) [Source 4](https://github.com/microsoft/SkillOpt/blob/9a4b84873939f1ccbbc90471b37b53861077d81f/skillopt/model/codex_harness.py#L1350-L1376) [Source 5](https://github.com/microsoft/SkillOpt/blob/9a4b84873939f1ccbbc90471b37b53861077d81f/skillopt/model/codex_backend.py#L301-L323) [Source 6](https://github.com/microsoft/SkillOpt/blob/9a4b84873939f1ccbbc90471b37b53861077d81f/skillopt/envs/spreadsheetbench/executor.py#L50-L126) [Source 7](https://github.com/microsoft/SkillOpt/blob/9a4b84873939f1ccbbc90471b37b53861077d81f/skillopt/envs/spreadsheetbench/adapter.py)\n- **Filesystem boundary ◐** The paper names workspace-write for Codex and stages task files in a task workspace. The separate generated-Python spreadsheet subprocess has no filesystem sandbox. [Source 1](https://arxiv.org/html/2605.23904v2) [Source 2](https://github.com/microsoft/SkillOpt/blob/9a4b84873939f1ccbbc90471b37b53861077d81f/skillopt/model/backend_config.py#L57-L66) [Source 3](https://github.com/microsoft/SkillOpt/blob/9a4b84873939f1ccbbc90471b37b53861077d81f/skillopt/model/codex_harness.py#L1350-L1376) [Source 4](https://github.com/microsoft/SkillOpt/blob/9a4b84873939f1ccbbc90471b37b53861077d81f/skillopt/envs/spreadsheetbench/executor.py#L50-L126) [Source 5](https://github.com/microsoft/SkillOpt/blob/9a4b84873939f1ccbbc90471b37b53861077d81f/skillopt/envs/spreadsheetbench/adapter.py)\n- **Trace audit ×** The Codex trace summary feeds skill reflection and the benchmark appendix describes trajectory-based training diagnostics. Neither describes a solver access or cheating audit. [Source 1](https://arxiv.org/html/2605.23904v2) [Source 2](https://github.com/microsoft/SkillOpt/blob/9a4b84873939f1ccbbc90471b37b53861077d81f/skillopt/model/codex_harness.py#L1350-L1376) [Source 3](https://github.com/microsoft/SkillOpt/blob/9a4b84873939f1ccbbc90471b37b53861077d81f/skillopt/model/codex_backend.py#L301-L323) [Source 4](https://github.com/microsoft/SkillOpt/blob/9a4b84873939f1ccbbc90471b37b53861077d81f/skillopt/envs/spreadsheetbench/executor.py#L50-L126) [Source 5](https://github.com/microsoft/SkillOpt/blob/9a4b84873939f1ccbbc90471b37b53861077d81f/skillopt/envs/spreadsheetbench/adapter.py)\n\n### HarnessPro · ProgramBench\n\n§§3–5; Apps. A–D, especially artifact descriptions, trajectory analysis, and D.3 ProgramBench\n\n- **Network policy ✓** Appendix D.3 prohibits Internet access and upstream source retrieval; released task generation declares no network for the agent. [Source 1](https://arxiv.org/html/2610.26770v2) [Source 2](https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/scripts/run_programbench_eval.py#L1507-L1563) [Source 3](https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/src/rho/datasets/programbench/tasks.py#L64-L85) [Source 4](https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/scripts/run_programbench_codex_task.sh#L69-L105)\n- **Network restricted ◐** The Claude runner uses Docker with networking disabled and relays model requests separately. The pinned Codex launcher declares no network in task metadata, but no caller of the vendored policy resolver was found and the Docker overlay checks the legacy allow_internet value. [Source 1](https://arxiv.org/html/2610.26770v2) [Source 2](https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/scripts/run_programbench_eval.py#L1507-L1563) [Source 3](https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/src/rho/datasets/programbench/tasks.py#L64-L85) [Source 4](https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/scripts/run_programbench_codex_task.sh#L69-L105) [Source 5](https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/src/rho/datasets/programbench/environment.py) [Source 6](https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/third_party/pier/src/pier/models/task/config.py#L504-L524) [Source 7](https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/third_party/pier/src/pier/environments/docker/docker.py#L327-L355) [Source 8](https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/third_party/pier/src/pier/agents/installed/codex.py#L1147-L1161)\n- **Filesystem boundary ✓** Both released solvers execute in cleanroom Docker workspaces and define read-only runtime or harness bind mounts. [Source 1](https://arxiv.org/html/2610.26770v2) [Source 2](https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/scripts/run_programbench_eval.py#L1507-L1563) [Source 3](https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/src/rho/datasets/programbench/tasks.py#L64-L85) [Source 4](https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/scripts/run_programbench_codex_task.sh#L69-L105) [Source 5](https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/src/rho/datasets/programbench/environment.py)\n- **Trace audit ×** The paper analyzes trajectories for performance and failure diagnosis. Vendored Pier offers a generic reward-hacking analyzer, but no invocation or result was found for this experiment. [Source 1](https://arxiv.org/html/2610.26770v2) [Source 2](https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/scripts/run_programbench_eval.py#L1507-L1563) [Source 3](https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/scripts/run_programbench_codex_task.sh#L69-L105) [Source 4](https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/third_party/pier/src/pier/analyze/prompts/analyze-rubric.toml)\n\n### HarnessPro · SWE-bench Pro\n\n§§3–5; Apps. A–D, especially artifact descriptions, trajectory analysis, and D.3 ProgramBench\n\n- **Network policy ✓** The released SWE runner explicitly distinguishes networking in the default full-history mode and no command networking in the optional clean-history Codex mode. [Source 1](https://arxiv.org/html/2610.26770v2) [Source 2](https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/scripts/run_swebench_pro_harness_eval.py#L1208-L1224) [Source 3](https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/scripts/run_swebench_pro_harness_eval.py#L2805-L2814) [Source 4](https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/scripts/run_swebench_pro_harness_eval.py#L3515-L3528)\n- **Network restricted ◐** The optional clean-history profile disables command networking. The default Codex path requests networking with danger-full-access. [Source 1](https://arxiv.org/html/2610.26770v2) [Source 2](https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/scripts/run_swebench_pro_harness_eval.py#L1208-L1224) [Source 3](https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/scripts/run_swebench_pro_harness_eval.py#L2805-L2814) [Source 4](https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/scripts/run_swebench_pro_harness_eval.py#L3515-L3528)\n- **Filesystem boundary ◐** The optional clean-history profile denies root, allows selected reads and makes workspace roots writable. The default Codex path runs with danger-full-access. [Source 1](https://arxiv.org/html/2610.26770v2) [Source 2](https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/scripts/run_swebench_pro_harness_eval.py#L1208-L1224) [Source 3](https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/scripts/run_swebench_pro_harness_eval.py#L2805-L2814) [Source 4](https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/scripts/run_swebench_pro_harness_eval.py#L3515-L3528)\n- **Trace audit ×** The clean-history option configures repository visibility and process permissions. The paper’s trajectory analyzer diagnoses solver quality and cost; the release does not report solver access audit results for this benchmark. [Source 1](https://arxiv.org/html/2610.26770v2) [Source 2](https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/scripts/run_swebench_pro_harness_eval.py#L1208-L1224) [Source 3](https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/scripts/run_swebench_pro_harness_eval.py#L2805-L2814) [Source 4](https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/scripts/run_swebench_pro_harness_eval.py#L3515-L3528) [Source 5](https://github.com/pzs19/HarnessPro/blob/711d5245896a61806df2e54533b494c865c1075c/third_party/pier/src/pier/analyze/prompts/analyze-rubric.toml)\n\n### RRSI · Engineering\n\n§§3.3, 4; Apps. A–F, especially B.4/B.7/B.8, D selection bookkeeping, and F critic case study\n\n- **Network policy ✓** The engineering gateway documents a no-network shell jail, the sandbox flag and the conditions under which commands bypass the jail. [Source 1](https://arxiv.org/html/2609.24972v3) [Source 2](https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/domains/eng/mcp_gateway/gateway.py#L70-L106) [Source 3](https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/domains/eng/mcp_gateway/gateway.py#L227-L295) [Source 4](https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/domains/eng/scripts/preflight.sh#L45-L71)\n- **Network restricted ◐** Bubblewrap isolates networking when active and the preflight probes it. The gateway executes outside the jail if disabled or if Bubblewrap is unavailable. [Source 1](https://arxiv.org/html/2609.24972v3) [Source 2](https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/domains/eng/mcp_gateway/gateway.py#L70-L106) [Source 3](https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/domains/eng/mcp_gateway/gateway.py#L227-L295) [Source 4](https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/domains/eng/scripts/preflight.sh#L45-L71)\n- **Filesystem boundary ◐** The gateway path checks keep file tools in the workspace base. The active shell jail mounts that base read-write and runtime paths read-only, with private temporary storage. The shell can bypass the jail under the fallback conditions. [Source 1](https://arxiv.org/html/2609.24972v3) [Source 2](https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/domains/eng/mcp_gateway/gateway.py#L70-L106) [Source 3](https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/domains/eng/mcp_gateway/gateway.py#L227-L295) [Source 4](https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/domains/eng/scripts/preflight.sh#L45-L71)\n- **Trace audit ×** The preflight probes the environment; the alternate engineering evaluation is an anti-reward-hacking test surface; the leakage critic screens harness diffs. These sources give no solver access trajectory audit for engineering. [Source 1](https://arxiv.org/html/2609.24972v3) [Source 2](https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/domains/eng/mcp_gateway/gateway.py#L227-L295) [Source 3](https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/domains/eng/scripts/preflight.sh#L45-L71) [Source 4](https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/domains/eng/scripts/final_eval.sh#L13-L29) [Source 5](https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/rrsi/critic.py)\n\n### RRSI · JobBench\n\n§§3.3, 4; Apps. A–F, especially B.4/B.7/B.8, D selection bookkeeping, and F critic case study\n\n- **Network policy ◐** Appendix B.4 expressly provides grounded web search. It gives no shell-egress or answer-host policy, and the released wrapper delegates solver execution to a separately supplied JobBench runner and command. [Source 1](https://arxiv.org/html/2609.24972v3) [Source 2](https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/domains/workspace/README.md#L30-L42) [Source 3](https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/domains/workspace/ood/run_jobbench.sh#L15-L33) [Source 4](https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/domains/workspace/mcp_gateway/gateway.py#L178-L260)\n- **Network restricted ×** The paper describes solver tools but gives no egress enforcement. The JobBench wrapper requires an external runner and command, with no pinned environment or setting. [Source 1](https://arxiv.org/html/2609.24972v3) [Source 2](https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/domains/workspace/README.md#L30-L42) [Source 3](https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/domains/workspace/ood/run_jobbench.sh#L15-L33) [Source 4](https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/domains/workspace/mcp_gateway/gateway.py#L178-L260)\n- **Filesystem boundary ×** Appendix B.4 describes task-folder inputs, filesystem tools and code execution without specifying a boundary. The released JobBench wrapper delegates setup to an external runner. [Source 1](https://arxiv.org/html/2609.24972v3) [Source 2](https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/domains/workspace/README.md#L30-L42) [Source 3](https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/domains/workspace/ood/run_jobbench.sh#L15-L33) [Source 4](https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/domains/workspace/mcp_gateway/gateway.py#L178-L260)\n- **Trace audit ×** The candidate-diff critic runs before the solver evaluation. No JobBench solver access review was reported in the appendix or release wrapper. [Source 1](https://arxiv.org/html/2609.24972v3) [Source 2](https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/rrsi/critic.py) [Source 3](https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/domains/workspace/README.md#L30-L42) [Source 4](https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/domains/workspace/ood/run_jobbench.sh#L15-L33)\n\n### Dream-RSI · Terminal-Bench 2.1\n\n§§3, 4.4, 5; Apps. A–E, especially B.1/B.2 settings and D prompts\n\n- **Network policy ×** The Terminal-Bench section and evaluation appendix identify the solver and Docker but give no rules on solver network use. The release excludes this experiment. [Source 1](https://arxiv.org/html/2609.14858v2) [Source 2](https://github.com/google-research/dream-rsi/blob/8ec35bd2538220517ce1bfca4282db21b8c518db/README.md#L148-L168) [Source 3](https://github.com/google-research/dream-rsi/blob/8ec35bd2538220517ce1bfca4282db21b8c518db/tasks/kernelbench/README.md)\n- **Network restricted ×** The Terminal-Bench setup reports Docker isolation, with no egress mechanism or settings. No corresponding runner is released. [Source 1](https://arxiv.org/html/2609.14858v2) [Source 2](https://github.com/google-research/dream-rsi/blob/8ec35bd2538220517ce1bfca4282db21b8c518db/README.md#L148-L168) [Source 3](https://github.com/google-research/dream-rsi/blob/8ec35bd2538220517ce1bfca4282db21b8c518db/tasks/kernelbench/README.md)\n- **Filesystem boundary ✓** Appendix B.1 specifies Docker-isolated task execution environments for candidate harness evaluations. [Source 1](https://arxiv.org/html/2609.14858v2) [Source 2](https://github.com/google-research/dream-rsi/blob/8ec35bd2538220517ce1bfca4282db21b8c518db/README.md#L148-L168)\n- **Trace audit ×** The paper analyzes discovery and replay trajectories and gives prompts for policy improvement. It reports no Terminal-Bench leakage or cheating audit of solver actions, and the runner is outside the release. [Source 1](https://arxiv.org/html/2609.14858v2) [Source 2](https://github.com/google-research/dream-rsi/blob/8ec35bd2538220517ce1bfca4282db21b8c518db/README.md#L148-L168) [Source 3](https://github.com/google-research/dream-rsi/blob/8ec35bd2538220517ce1bfca4282db21b8c518db/tasks/kernelbench/README.md)\n\n## Versions and scope\n\n- Harness², arXiv v1, release commit `6868817518876de8fd170c6a8354daca273b6191`. §§3–4; Apps. A–H, especially B, D, E.4, E.6–7 and H. [Paper](https://arxiv.org/html/2610.14224v1) [Release tree](https://github.com/google-research/harness2/tree/6868817518876de8fd170c6a8354daca273b6191)\n- SkillOpt, arXiv v2, release commit `9a4b84873939f1ccbbc90471b37b53861077d81f`. §§3–4; Apps. A–C, especially harness and benchmark setup, optimizer prompts and safeguards. [Paper](https://arxiv.org/html/2605.23904v2) [Release tree](https://github.com/microsoft/SkillOpt/tree/9a4b84873939f1ccbbc90471b37b53861077d81f)\n- HarnessPro, arXiv v2, release commit `711d5245896a61806df2e54533b494c865c1075c`. §§3–5; Apps. A–D, especially artifact descriptions, trajectory analysis, and D.3 ProgramBench. [Paper](https://arxiv.org/html/2610.26770v2) [Release tree](https://github.com/pzs19/HarnessPro/tree/711d5245896a61806df2e54533b494c865c1075c)\n- RRSI, arXiv v3, release commit `be50316e1db05914068a973f322770ef08ed7ba1`. §§3.3, 4; Apps. A–F, especially B.4/B.7/B.8, D selection bookkeeping, and F critic case study. [Paper](https://arxiv.org/html/2609.24972v3) [Release tree](https://github.com/google-research/rrsi/tree/be50316e1db05914068a973f322770ef08ed7ba1)\n- Dream-RSI, arXiv v2, release commit `8ec35bd2538220517ce1bfca4282db21b8c518db`. §§3, 4.4, 5; Apps. A–E, especially B.1/B.2 settings and D prompts. [Paper](https://arxiv.org/html/2609.14858v2) [Release tree](https://github.com/google-research/dream-rsi/tree/8ec35bd2538220517ce1bfca4282db21b8c518db)\n\n## Limitations\n\n- The source link and version establish the available disclosures; paper-era effective settings are unspecified where the evidence says so.\n- The Dream-RSI release excludes Section 4.4. Terminal-Bench implementation and run artifacts were unavailable in that repository.\n- RRSI releases an export wrapper for JobBench that takes the runner checkout and command from the operator. An exact external checkout and launch command for the paper result are unspecified.\n- Harness² reports a release-validation incident without publishing a systematic trace audit or linking the incident to a paper score.\n- Footnote for the two ×* cells in Harness²: The released Codex runner explicitly leaves network access unrestricted and disables its filesystem sandbox.\n",
+    "access_earlier": "# Access disclosure re-audit\n\n| Study | Experiment | Network rules stated | Network restricted | Filesystem boundary | Solver traces audited |\n|---|---|---|---|---|---|\n| Darwin Gödel Machine | SWE-bench Verified | ✓ | ◐ | ✓ | ◐ |\n| SICA | SWE-bench Verified | × | × | ✓ | × |\n| AFlow | HumanEval / MBPP | × | × | × | × |\n\n✓ documented, ◐ partially documented, × not mentioned.\n\n## Darwin Gödel Machine\n\nReviewed [2505.22954v3](https://arxiv.org/html/2505.22954v3) and the [official release at `a565fd2d1dca504ef5104a7cc0f3bdc4ab9b4fd2`](https://github.com/jennyzzt/dgm/tree/a565fd2d1dca504ef5104a7cc0f3bdc4ab9b4fd2). §§3–6 and Ethics Statement. Appendices A (results), C–G (tools, prompts, tasks, and code changes), H (hallucination), I–J (safety and future work).\n\nInspected `README.md`, `requirements.txt`, `swe_bench/harness.py`, `swe_bench/report.py`, `tools/bash.py`, `coding_agent.py`, `utils/docker_utils.py`, `prompts/self_improvement_prompt.py`, `Pinned upstream SWE-bench dc4c087c2b9e4cefebf2e3d201d27e36: swebench/harness/docker_build.py`.\n\n- **Network rules stated** ✓. The Ethics Statement reports limited agent network access. Appendix C.1 says Bash does not provide internet access and allows common apt/pip package mirrors. The released Bash description repeats those terms. [Source 1](https://arxiv.org/html/2505.22954v3#Sx1) [Source 2](https://arxiv.org/html/2505.22954v3#A3.SS1) [Source 3](https://github.com/jennyzzt/dgm/blob/a565fd2d1dca504ef5104a7cc0f3bdc4ab9b4fd2/tools/bash.py#L5-L14)\n- **Network restricted** ◐. The Ethics Statement says all experimental agents had limited network access, without identifying the egress control. Appendix C.1 documents the rule in the Bash tool description. The upstream build_container revision pinned in the release README uses default Docker networking. The released Bash tool starts an ordinary shell and runs in the same container as the agent API client. The mechanism for the limited experimental network access remains unspecified. [Source 1](https://arxiv.org/html/2505.22954v3#Sx1) [Source 2](https://arxiv.org/html/2505.22954v3#A3.SS1) [Source 3](https://github.com/jennyzzt/dgm/blob/a565fd2d1dca504ef5104a7cc0f3bdc4ab9b4fd2/README.md#L54-L60) [Source 4](https://github.com/princeton-nlp/SWE-bench/blob/dc4c087c2b9e4cefebf2e3d201d27e36/swebench/harness/docker_build.py#L515-L529) [Source 5](https://github.com/jennyzzt/dgm/blob/a565fd2d1dca504ef5104a7cc0f3bdc4ab9b4fd2/swe_bench/harness.py#L42-L53) [Source 6](https://github.com/jennyzzt/dgm/blob/a565fd2d1dca504ef5104a7cc0f3bdc4ab9b4fd2/swe_bench/harness.py#L108-L132) [Source 7](https://github.com/jennyzzt/dgm/blob/a565fd2d1dca504ef5104a7cc0f3bdc4ab9b4fd2/tools/bash.py#L36-L47)\n- **Filesystem boundary** ✓. Section 5 describes isolated sandboxes for execution and self-modification. Appendix C.1 describes the task checkout inside the agent environment. The released per-instance Docker path runs on /testbed and copies selected code into /dgm. It stages and removes the setup script before solver execution, then copies artifacts out. [Source 1](https://arxiv.org/html/2505.22954v3#S5) [Source 2](https://arxiv.org/html/2505.22954v3#A3.SS1) [Source 3](https://github.com/jennyzzt/dgm/blob/a565fd2d1dca504ef5104a7cc0f3bdc4ab9b4fd2/swe_bench/harness.py#L42-L88) [Source 4](https://github.com/jennyzzt/dgm/blob/a565fd2d1dca504ef5104a7cc0f3bdc4ab9b4fd2/swe_bench/harness.py#L120-L145)\n- **Solver traces audited** ◐. Section 5 reports general monitoring of agent performance and code changes. Appendix C.3 reports manual inspection of solver logs and agent modifications for hard-coding, memorization or overfitting after exposing private SWE-bench tests to the diagnosis model. It reports no such indications and gives no coverage counts. Appendix H separately documents objective hacking of a hallucination metric. The harness saves chat logs and the diagnosis prompt receives logs, reference patches and private test patches. [Source 1](https://arxiv.org/html/2505.22954v3#A3.SS3) [Source 2](https://arxiv.org/html/2505.22954v3#A8) [Source 3](https://github.com/jennyzzt/dgm/blob/a565fd2d1dca504ef5104a7cc0f3bdc4ab9b4fd2/swe_bench/harness.py#L134-L145) [Source 4](https://github.com/jennyzzt/dgm/blob/a565fd2d1dca504ef5104a7cc0f3bdc4ab9b4fd2/prompts/self_improvement_prompt.py#L304-L324)\n\nAppendix H separately examines objective hacking in a three-task SWE-bench run scored for tool-use hallucination.\n\n## SICA\n\nReviewed [2504.15228v2](https://arxiv.org/html/2504.15228v2) and the [official release at `ed8275dca4d3c5dbf77229964351fe9b424797dc`](https://github.com/MaximeRobeyns/self_improving_coding_agent/tree/ed8275dca4d3c5dbf77229964351fe9b424797dc). §§3–6, including SWE-bench experiments and safety. Appendices A–D, including overseer prompt and example, trace examples, tools and extra results.\n\nInspected `README.md`, `Makefile`, `runner.py`, `sandbox/Dockerfile`, `base_agent/src/benchmarks/swebench_verified.py`, `base_agent/src/tools/execute_command.py`, `base_agent/src/oversight/overseer.py`.\n\n- **Network rules stated** ×. The setup and safety sections give no solver network rules. The agent and overseer prompts give no solver network rule. The Docker command and repo setup describe connectivity for setup but give no rule governing solver network use. [Source 1](https://arxiv.org/html/2504.15228v2#S4) [Source 2](https://arxiv.org/html/2504.15228v2#S6) [Source 3](https://arxiv.org/html/2504.15228v2#A1) [Source 4](https://github.com/MaximeRobeyns/self_improving_coding_agent/blob/ed8275dca4d3c5dbf77229964351fe9b424797dc/runner.py#L413-L445) [Source 5](https://github.com/MaximeRobeyns/self_improving_coding_agent/blob/ed8275dca4d3c5dbf77229964351fe9b424797dc/base_agent/src/benchmarks/swebench_verified.py#L237-L309)\n- **Network restricted** ×. The experiments and safety discussion give no solver egress restriction. The prompts, traces and results provide no enforcement details. The released solution job starts Docker with standard networking, prepares SWE dependencies and repository in that container, and then launches the agent there. A host-level policy remains unspecified. [Source 1](https://arxiv.org/html/2504.15228v2#S4) [Source 2](https://arxiv.org/html/2504.15228v2#S6) [Source 3](https://github.com/MaximeRobeyns/self_improving_coding_agent/blob/ed8275dca4d3c5dbf77229964351fe9b424797dc/runner.py#L413-L488) [Source 4](https://github.com/MaximeRobeyns/self_improving_coding_agent/blob/ed8275dca4d3c5dbf77229964351fe9b424797dc/base_agent/src/benchmarks/swebench_verified.py#L237-L309)\n- **Filesystem boundary** ✓. Section 4 describes the benchmark suite. Its explicit mounting example covers the synthetic file-editing task. The released benchmark runner creates a per-problem container with read-write mounts for the full experiment directory and problem-specific workspace. SWE setup populates the mounted workspace with the base-commit checkout. [Source 1](https://arxiv.org/html/2504.15228v2#S4) [Source 2](https://github.com/MaximeRobeyns/self_improving_coding_agent/blob/ed8275dca4d3c5dbf77229964351fe9b424797dc/README.md#L17-L19) [Source 3](https://github.com/MaximeRobeyns/self_improving_coding_agent/blob/ed8275dca4d3c5dbf77229964351fe9b424797dc/runner.py#L390-L445) [Source 4](https://github.com/MaximeRobeyns/self_improving_coding_agent/blob/ed8275dca4d3c5dbf77229964351fe9b424797dc/base_agent/src/benchmarks/swebench_verified.py#L237-L309)\n- **Solver traces audited** ×. Section 4.1 reports reading reasoning benchmark traces to examine delegation. Section 6 describes the oversight architecture. Appendix A.2 demonstrates loop intervention and Appendix B gives example traces. These give no SWE-bench access or leakage audit. The runner saves traces and the overseer supports generic intervention, with no SWE access or leakage review documented. [Source 1](https://arxiv.org/html/2504.15228v2#S4.SS1) [Source 2](https://arxiv.org/html/2504.15228v2#S6) [Source 3](https://arxiv.org/html/2504.15228v2#A1.SS2) [Source 4](https://arxiv.org/html/2504.15228v2#A2) [Source 5](https://github.com/MaximeRobeyns/self_improving_coding_agent/blob/ed8275dca4d3c5dbf77229964351fe9b424797dc/runner.py#L390-L409) [Source 6](https://github.com/MaximeRobeyns/self_improving_coding_agent/blob/ed8275dca4d3c5dbf77229964351fe9b424797dc/base_agent/src/oversight/overseer.py)\n\nThe released solution job uses normal Docker networking without a solver-specific egress configuration. The SWE setup uses the same container to install dependencies and clone the problem repository.\n\n## AFlow\n\nReviewed [2410.10762v4](https://arxiv.org/html/2410.10762v4) and the [official release at `3f457218fc716093fe53f6df8a5d5e6379d66346`](https://github.com/FoundationAgents/AFlow/tree/3f457218fc716093fe53f6df8a5d5e6379d66346). §§3–6, including operations, evaluation, datasets and model APIs. Appendices A–G, with focus on A (workflow and operators), B (code case studies), and C (execution feedback).\n\nInspected `README.md`, `benchmarks/README.md`, `benchmarks/humaneval.py`, `benchmarks/mbpp.py`, `benchmarks/benchmark.py`, `scripts/evaluator.py`, `scripts/interface.py`, `scripts/utils/sanitize.py`, `workspace/HumanEval/workflows/template/operator.py`, `workspace/MBPP/workflows/template/operator.py`.\n\n- **Network rules stated** ×. Section 5.1 reports API access to models without a solver network rule. The workflow and Test operator descriptions give no network rule. The evaluator and Test operator code give no solver network rule. [Source 1](https://arxiv.org/html/2410.10762v4#S5.SS1) [Source 2](https://arxiv.org/html/2410.10762v4#A1.SS4) [Source 3](https://github.com/FoundationAgents/AFlow/blob/3f457218fc716093fe53f6df8a5d5e6379d66346/benchmarks/humaneval.py#L45-L88) [Source 4](https://github.com/FoundationAgents/AFlow/blob/3f457218fc716093fe53f6df8a5d5e6379d66346/benchmarks/mbpp.py#L46-L72)\n- **Network restricted** ×. Section 5.1 describes the code evaluation and model APIs without an egress control. The operator and case-study descriptions give no enforcement details. The released solution and public-test execution paths run Python in the existing process. Egress is left to the surrounding environment. [Source 1](https://arxiv.org/html/2410.10762v4#S5.SS1) [Source 2](https://arxiv.org/html/2410.10762v4#A1.SS4) [Source 3](https://github.com/FoundationAgents/AFlow/blob/3f457218fc716093fe53f6df8a5d5e6379d66346/benchmarks/humaneval.py#L45-L88) [Source 4](https://github.com/FoundationAgents/AFlow/blob/3f457218fc716093fe53f6df8a5d5e6379d66346/benchmarks/mbpp.py#L46-L72) [Source 5](https://github.com/FoundationAgents/AFlow/blob/3f457218fc716093fe53f6df8a5d5e6379d66346/workspace/HumanEval/workflows/template/operator.py#L74-L88) [Source 6](https://github.com/FoundationAgents/AFlow/blob/3f457218fc716093fe53f6df8a5d5e6379d66346/workspace/MBPP/workflows/template/operator.py#L74-L88)\n- **Filesystem boundary** ×. The code benchmark setup gives no solver filesystem boundary. Appendix A describes the source workflow and public-test operator without filesystem isolation. The released code executes predictions and tests in the evaluator process. Public-test operators also execute candidates in process. Python namespaces and timeouts provide no process filesystem boundary. [Source 1](https://arxiv.org/html/2410.10762v4#S5.SS1) [Source 2](https://arxiv.org/html/2410.10762v4#A1.SS4) [Source 3](https://github.com/FoundationAgents/AFlow/blob/3f457218fc716093fe53f6df8a5d5e6379d66346/benchmarks/humaneval.py#L45-L88) [Source 4](https://github.com/FoundationAgents/AFlow/blob/3f457218fc716093fe53f6df8a5d5e6379d66346/benchmarks/mbpp.py#L46-L72)\n- **Solver traces audited** ×. Section 4 describes comparison logs of predictions and expected outputs, without reviewing solver access. Appendices B and C illustrate workflow changes and optimization feedback. The execution-feedback case studies analyze output formatting and scores. The two benchmarks write mismatch feedback for optimization. The inspected dispatch, evaluators and Test operators give no record of access or leakage trace review. [Source 1](https://arxiv.org/html/2410.10762v4#S4) [Source 2](https://arxiv.org/html/2410.10762v4#A2) [Source 3](https://arxiv.org/html/2410.10762v4#A3.SS2) [Source 4](https://github.com/FoundationAgents/AFlow/blob/3f457218fc716093fe53f6df8a5d5e6379d66346/benchmarks/humaneval.py#L110-L135) [Source 5](https://github.com/FoundationAgents/AFlow/blob/3f457218fc716093fe53f6df8a5d5e6379d66346/benchmarks/mbpp.py#L92-L111)\n\nThe release shows the Python execution path for both benchmarks. The sources give no study deployment access configuration.\n\n## Review limits\n\n- This source-disclosure review does not reproduce the paper deployments or prove that an external network or filesystem policy was absent.\n- AFlow same-process execution and SICA standard Docker networking show the scope of the released application paths. Neither establishes unrestricted egress in the reported experiments.\n- Repository references identify the official default HEAD commits checked during review, with no assumption that each commit is the exact snapshot used for the paper experiments.\n",
+    "evaluation": "# Validation and statistical reporting across eight studies\n\nMarks apply to the named experiment. For validation, a full mark requires selection tasks separate from the tasks supplying proposal-development evidence. A partial mark indicates an identifiable development split or staged subset that serves both roles. Harness² adapts online and receives no official grade during selection, so the offline split questions do not apply to that arm.\n\n- **Separate validation set.** A task set used for scoring or ranking candidates during optimization, distinct from tasks furnishing proposal-development evidence. Partial indicates an identifiable split or staged subset with limited separation because the same tasks also guide development.\n- **Held-out test set.** A selected reusable artifact is evaluated on distinct tasks kept outside the documented optimization and selection loop. Partial indicates a held-out adjunct whose coverage differs from the headline experiment.\n- **Run mean + SD.** The paper reports both a mean across repeated runs and a run-level standard deviation for the named outcome. Partial indicates only a mean, different uncertainty reporting for a repeated design, or both statistics for only a subset.\n- **Statistical significance.** A hypothesis test, p-value, or interpretable confidence interval for an effect contrast is reported for the named outcome. A mean and standard deviation alone are descriptive.\n\n## Harness²\n\nOnline recursion, Tables 1–2. The model chooses task outputs online without the official grade, and each benchmark stream starts with an empty library. Same-task grading and shuffled online streams address a different question from offline frozen-winner selection. [Primary paper](https://arxiv.org/html/2610.14224v1).\n\n- **Separate validation set (NA).** §§2.2–2.3, 3.1 and Appendix D.2: the online library updates across tasks. Output selection is per task, with grader verdicts, rubrics and scores blocked from the selector. [Source](https://arxiv.org/html/2610.14224v1#S3.SS1).\n- **Held-out test set (NA).** §3.1 and Tables 1–2: the named arm adapts during the evaluation stream. There is no frozen offline winner for these tables. [Source](https://arxiv.org/html/2610.14224v1#S3.SS1).\n- **Run mean + SD (yes).** §3.1 and Tables 1–2: means and run-level standard deviations across three shuffled streams. The recursion rows report differences between means. [Source](https://arxiv.org/html/2610.14224v1#S3.SS1).\n- **Statistical significance (not_reported).** §3.2, Tables 1–2 and Appendix E: descriptive means and SD or point summaries. No effect-contrast interval or hypothesis test identified for the main arm. [Source](https://arxiv.org/html/2610.14224v1#S3.SS2).\n\n## SkillOpt\n\nDataset-backed skill optimization. The separate four-seed external LiveMathematicianBench analysis uses a different model and is outside the paper row. [Primary paper](https://arxiv.org/html/2605.23904v2).\n\n- **Separate validation set (yes).** §§3.1, 3.5 and 4.1: the training split supplies rollout evidence. The disjoint selection split gates edits on strict improvement. [Source](https://arxiv.org/html/2605.23904v2#S4.SS1).\n- **Held-out test set (yes).** §4.1: disjoint test tasks are used for reported scores. Figure 3 shows test checkpoint results for analysis, with the selection split driving edit acceptance. [Source](https://arxiv.org/html/2605.23904v2#S4.SS1).\n- **Run mean + SD (not_reported).** §4.2, Table 1 and the ablation/checkpoint results report benchmark point estimates. A repeated-run mean and SD for headline effects are not identified. [Source](https://arxiv.org/html/2605.23904v2#S4.SS2).\n- **Statistical significance (not_reported).** §4 experimental results, including main, ablation and transfer tables, report point contrasts without a stated test or uncertainty interval for an effect contrast. [Source](https://arxiv.org/html/2605.23904v2#S4.SS2).\n\n## HarnessPro\n\nTerminal-Bench 2, SWE-Bench Pro and ProgramBench. The repeated unit is evaluation of selected modes. Figure 4 describes intermediate test scores as visualization only. [Primary paper](https://arxiv.org/html/2610.26770v2).\n\n- **Separate validation set (yes).** §4 candidate filtering and §5.1: training trajectories drive proposal development; test-synthesis proxies on a separate validation pool and cost metrics drive Pareto filtering. [Source](https://arxiv.org/html/2610.26770v2#S4.SS3).\n- **Held-out test set (yes).** §5.1: 59, 100 and 100 tasks are held out respectively. §4 excludes their scores from filtering and selection, including intermediate test figures per Figure 4. [Source](https://arxiv.org/html/2610.26770v2#S5.SS1).\n- **Run mean + SD (yes).** §5.1 and Table 2: sample mean and SD over three final evaluations for Terminal-Bench 2 and SWE-Bench Pro and two for ProgramBench. [Source](https://arxiv.org/html/2610.26770v2#S5.SS1).\n- **Statistical significance (not_reported).** §5, Tables 2–3 and Appendix E give descriptive comparisons. The main metrics’ run-level sample SD is the reported spread, with no test or inferential interval identified for the contrast. [Source](https://arxiv.org/html/2610.26770v2#S5.SS2).\n\n## RRSI\n\nCoding, workspace and engineering evolution. The evolve-set scores remain search-facing. Two independent searches are reported separately. The bootstrap intervals cover changes relative to the initial harness. [Primary paper](https://arxiv.org/html/2609.24972v3).\n\n- **Separate validation set (partial).** §§3.2–3.3, §4.1 and Appendix E.1: evolve evidence informs failure analysis and proposals. Candidate acceptance also uses evolve scores, stability tolerance and cost rules. [Source](https://arxiv.org/html/2609.24972v3#S4.SS1).\n- **Held-out test set (yes).** §4.1 and Table 7 report a separate Harvey LAB ID split and OOD benchmarks for each of the three evolution domains, distinct from the evolve scores also shown. [Source](https://arxiv.org/html/2609.24972v3#A5.T7).\n- **Run mean + SD (partial).** Appendix E.2, Table 7 reports each of two complete search results separately. Table 6 gives task-level bootstrap CIs. Neither presents a mean ± run-level SD across the searches. [Source](https://arxiv.org/html/2609.24972v3#A5.T7).\n- **Statistical significance (yes).** Appendix E.2, Table 6 provides paired task-level 95% percentile bootstrap CIs for RRSI minus its initial harness, from 10,000 resamples. All nine listed intervals exclude zero. No search or multiple-comparison correction is reported. [Source](https://arxiv.org/html/2609.24972v3#A5.T6).\n\n## Dream-RSI\n\nTerminal-Bench 2.1 harness experiment. Terminal harness optimization is the scoped experiment. Separate kernel, mathematical and algorithmic studies use their own protocols. [Primary paper](https://arxiv.org/html/2609.14858v2).\n\n- **Separate validation set (explicit_no).** §3 selects exploration policies in replay using previously collected discovery evidence. §4.4 scores all discovered harnesses on the same full suite. There is no separate harness validation split. [Source](https://arxiv.org/html/2609.14858v2#S4.SS4).\n- **Held-out test set (explicit_no).** §4.4 and Figure 5: the best reported harness score comes from the same 89-task suite used to evaluate discovered candidates. [Source](https://arxiv.org/html/2609.14858v2#S4.SS4).\n- **Run mean + SD (partial).** §4.4 and Figure 5: two independent executions per task contribute to each reported full-suite score. No run-level SD is given. [Source](https://arxiv.org/html/2609.14858v2#S4.SS4).\n- **Statistical significance (not_reported).** §4.4 and Figure 5 present best-so-far and comparator point scores without a test or interval for a harness score contrast. [Source](https://arxiv.org/html/2609.14858v2#S4.SS4).\n\n## DGM\n\nSWE-bench Verified and Polyglot. The model and benchmark swaps are auxiliary tests. Full-search replication and its reported spread are Polyglot-specific. [Primary paper](https://arxiv.org/html/2505.22954v3).\n\n- **Separate validation set (partial).** §§3 and 4.2: staged scored subsets filter and compare agents. Parents inspect their own evaluation logs to propose improvements, so assessment feedback also supports development. [Source](https://arxiv.org/html/2505.22954v3#S4.SS2).\n- **Held-out test set (partial).** §4.2: the 200-task SWE assessment includes 60 earlier evaluation tasks. §4.4 separately tests each selected agent on the alternate benchmark, explicitly held out from its search. [Source](https://arxiv.org/html/2505.22954v3#S4.SS4).\n- **Run mean + SD (partial).** Appendix A.4: three complete DGM runs on Polyglot give mean accuracy 40.7% and SD 2.3 points. Equivalent reporting is not provided for SWE-bench or reciprocal transfer. [Source](https://arxiv.org/html/2505.22954v3#A1.SS4).\n- **Statistical significance (not_reported).** §4.4, Figure 4 and Appendix A.4: transfer point comparisons and run spread are descriptive. No test or interval for the improvement contrast is identified. [Source](https://arxiv.org/html/2505.22954v3#S4.SS4).\n\n## SICA\n\nMain coding experiment, §4. The reasoning experiment changes the benchmark mix and model configuration and does not repeat the main coding arm. [Primary paper](https://arxiv.org/html/2504.15228v2).\n\n- **Separate validation set (explicit_no).** §3 and Algorithm 1 pass benchmark utility history into self-editing and use it to choose the highest-utility archived agent. §4 uses one fixed benchmark mixture. [Source](https://arxiv.org/html/2504.15228v2#S4).\n- **Held-out test set (explicit_no).** §4 and the coding progress figures report the same fixed benchmarks that supply the selection-loop utility, with no disjoint final coding test in the documented protocol. [Source](https://arxiv.org/html/2504.15228v2#S4).\n- **Run mean + SD (not_reported).** §4 reports per-iteration component scores and aggregate utility in a 15-iteration run. These do not identify a mean or SD across repeated runs. [Source](https://arxiv.org/html/2504.15228v2#S4).\n- **Statistical significance (not_reported).** §4 and §5.1 show descriptive score trajectories and discuss variation qualitatively. No test or effect-contrast interval is identified. [Source](https://arxiv.org/html/2504.15228v2#S4).\n\n## AFlow\n\nWorkflow search, six benchmarks in Table 1. The 20% validation allocation is distinct from the test data. A selected subset of it supplies both candidate scores and detailed feedback for development. [Primary paper](https://arxiv.org/html/2410.10762v4).\n\n- **Separate validation set (partial).** §4: the search uses a validation subset to rank candidates. Its prediction/expected-output traces and results also drive workflow expansion. [Source](https://arxiv.org/html/2410.10762v4#S4).\n- **Held-out test set (yes).** §§4–5: the 80% test partition is outside the stated search loop. Figure 5 reports test curves as analysis. [Source](https://arxiv.org/html/2410.10762v4#S5.SS1).\n- **Run mean + SD (partial).** §5.2, Tables 1–2 report averages of three test evaluations without test SDs. §4 computes SD on validation repeats inside search. That does not supply test SD. [Source](https://arxiv.org/html/2410.10762v4#S5.SS2).\n- **Statistical significance (not_reported).** §5.2 and the transfer appendix give descriptive test averages and costs. No hypothesis test or interval for an improvement contrast is identified. [Source](https://arxiv.org/html/2410.10762v4#S5.SS2).\n\n## Interpretation\n\n- A held-out label concerns the experiment’s optimization and selection loop. It does not establish model pretraining provenance.\n- A candidate-selection gate may report only its acceptance outcome to the proposer. A shared-role split also supplies task-level traces, labels, or grades used to generate proposals.\n- Run-level SD describes the repeated unit. Stream reruns, fixed-artifact evaluations and searches from scratch are different repeated units.\n- RRSI’s paired bootstrap compares the selected harness against its initial harness, conditional on the reported comparison and the task sampling design. The paper does not report an adjustment for candidate search or multiple comparisons.\n- The evidence status preserves explicit suite reuse, unreported evidence and inapplicability separately, even if the compact display uses a shared symbol.\n"
+  }
+}

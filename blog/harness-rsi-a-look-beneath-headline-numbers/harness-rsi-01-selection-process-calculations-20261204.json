@@ -1,0 +1,20 @@
+{
+  "purpose": "Illustrative null simulation, not a paper-specific bias estimate",
+  "seed": 20261204,
+  "candidates": 30,
+  "runs_per_candidate": 3,
+  "known_true_score": 70.0,
+  "known_run_sd": 4.5,
+  "mean_sd": 2.598076211353316,
+  "winner_candidate": 9,
+  "winner_mean": 73.76118840503919,
+  "expected_max_of_30_single_runs": 79.19242379877734,
+  "expected_max_of_30_three_run_means": 75.30724835472923,
+  "illustrative_raw_p_0_01_sidak": 0.2602996266117196,
+  "illustrative_raw_p_0_01_bonferroni": 0.3,
+  "family_false_positive_probability_at_unadjusted_0_05": 0.7853612360570624,
+  "bonferroni_raw_threshold_for_family_alpha_0_05": 0.0016666666666666668,
+  "sidak_raw_threshold_for_family_alpha_0_05": 0.0017083156444657344,
+  "plotted_winner_one_sided_raw_p": 0.0738529902532298,
+  "plotted_winner_one_sided_sidak_p": 0.8999083460563011
+}
