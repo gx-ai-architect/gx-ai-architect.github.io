@@ -96,3 +96,7 @@ RRSI goes further by checking both whether a gain transfers and whether the sear
 Many papers report progress on Harness RSI, yet often give readers too little detail to judge how the researchers established those gains. Without close oversight, agents can exploit shortcuts that inflate scores and lead researchers to overstate what improved. I wrote this for researchers evaluating their own harnesses and for readers deciding how much confidence to place in a reported gain.
 
 In the age of AGI, we can delegate execution to agents, but we must keep judgement and discretion to ourselves. What lies beneath the headline deserves more of your attention.
+
+## Acknowledgments
+
+All SkillOpt-related discoveries discussed here are Cole Hurwitz’s work, including the LiveMathematicianBench answer shortcut and the SpreadsheetBench evaluation flaw.
