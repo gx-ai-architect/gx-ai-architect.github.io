@@ -1,8 +1,8 @@
 # Harness RSI: A Look Beneath Headline Numbers
 
-Recent work on harness self-improvement (Harness RSI) reports substantial gains from letting agents revise their own instructions and tools. The prospect of handing over some of my own harness work drew me to these methods, although the gains have proved difficult to reproduce on my tasks. I went back to the papers, the released harnesses and the evaluation data to understand what those headline gains actually meant. What had improved, and how convincingly did the experiments establish it?
+Have you heard of harness recursive self-improvement (Harness RSI), with reports of thirty-point gains from editing just a few lines of an agent’s instructions? Have you tried these methods, and did the gains carry over to your tasks? If they didn’t, you’re not alone.
 
-I focus on three ways apparent gains can mislead: agents exploiting benchmark shortcuts, finding answers they should not have access to, and results inflated by selecting the luckiest run. Drawing on published work and our own experiments, I examine how these problems arise and the evaluation practices that guard against them.
+The improvement you saw may come from an agent learning benchmark hacks or exploiting gaps in the experimental sandbox. Or it may simply be the luckiest run in a repeated search over harnesses. This post examines how these patterns can systematically inflate reported progress in Harness RSI, and why we need to look beneath the headline numbers to understand what actually changed—and whether it represents real progress.
 
 ## Harness improvement, or benchmark hacking?
 
