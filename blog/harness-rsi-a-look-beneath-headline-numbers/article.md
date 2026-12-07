@@ -93,7 +93,7 @@ RRSI shows a stronger evaluation practice: it evaluated frozen harnesses on benc
 
 Many papers report progress on Harness RSI, yet often give readers too little detail to judge how the researchers established those gains. Without close oversight, agents can exploit shortcuts that inflate scores and lead researchers to overstate what improved. I wrote this for researchers evaluating their own harnesses and for readers deciding how much confidence to place in a reported gain.
 
-In the age of AGI, we can delegate execution to agents, but we must keep judgement and discretion to ourselves. What lies beneath the headline deserves more of your attention.
+In the age of AGI, we can delegate execution to agents, but we must keep judgement and discretion to ourselves. That requires understanding the mechanisms behind the headline numbers and checking that the changes serve our intended goals.
 
 ## Acknowledgments
 
