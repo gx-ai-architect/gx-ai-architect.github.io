@@ -87,7 +87,7 @@ The survey below records which experiments make those distinctions. The symbols 
 
 † These protocols explicitly reuse the scored tasks, with no separate split. A reported mean without a run-level standard deviation receives ◐. The significance column includes confidence intervals for an effect. RRSI’s intervals measure uncertainty across sampled tasks, a different source of variation from run-level standard deviations. [Task-level intervals](https://arxiv.org/html/2609.24972v3#A5.T6) · [Evidence for the survey](harness-rsi-01-landscape-evidence-20261204.json)
 
-RRSI evaluated frozen harnesses on benchmarks excluded from optimization, then repeated the entire search. These checks test whether the gain survives independent evaluation and whether the search can produce another useful winner. [RRSI, Appendix E](https://arxiv.org/html/2609.24972v3#A5.T7)
+RRSI shows a stronger evaluation practice: it evaluated frozen harnesses on benchmarks excluded from optimization and repeated the entire search. Keeping test benchmarks out of optimization guards against tuning to the test set; repeating the search checks whether the gain can be reproduced beyond one lucky run. [RRSI, Appendix E](https://arxiv.org/html/2609.24972v3#A5.T7)
 
 ## Conclusion
 
