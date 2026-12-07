@@ -31,7 +31,7 @@ We checked three versions of the reference workbook for a held-out task requesti
 
 The evaluator checks saved values without recalculating formulas. [Released grader](https://github.com/microsoft/SkillOpt/blob/9a4b84873939f1ccbbc90471b37b53861077d81f/skillopt/envs/spreadsheetbench/evaluator.py#L116-L148) · [Reference-workbook check, task 36277](harness-rsi-01-spreadsheet-grader-check-20261204.json)
 
-The math analysis found no net gain outside the shortcut questions. The spreadsheet check showed the grader rewarding fixed values in place of the requested formulas. Both are evaluation hacks. BenchJack demonstrated an extreme case on SWE-bench Verified: a fixed script used an agent-discovered exploit to pass the grader without fixing a bug or calling a language model. [BenchJack, §3 and Appendix E.8](https://arxiv.org/html/2605.12673v1)
+The math analysis found no net gain outside the shortcut questions. The spreadsheet check showed the grader rewarding fixed values in place of the requested formulas. Both are evaluation hacks, exposed by inspecting the learned instructions and the evaluation data.
 
 ## Sandboxing and auditing agent evaluations
 
@@ -68,7 +68,7 @@ Suppose a search tries 30 harnesses, each with a true score of 70%. Give each th
 
 ![Three-run means for 30 equally capable harnesses. The red line tracks the highest mean so far and ends at 73.8%. The true score stays at 70%.](harness-rsi-01-selection-process-20261204.svg)
 
-A three-run mean has a standard deviation of about 2.6 points, down from 4.5 for a single run. Selecting the highest of 30 means still yields 73.8% in this example and an average of 75.3% across repeated searches. Every harness’s expected score on a fresh run remains 70%. The winner’s reported standard deviation describes its three runs; it does not account for selection among 30 candidates. [Simulation data](harness-rsi-01-selection-process-data-20261204.csv) · [Calculations](harness-rsi-01-selection-process-calculations-20261204.json)
+The selected winner scores 73.8%, although its expected score on a fresh run remains 70%. Averaging three runs has not removed the bias from choosing the best of 30 candidates. The apparent improvement comes entirely from selection. [Simulation data](harness-rsi-01-selection-process-data-20261204.csv) · [Calculation notes](index.html#selection-math)
 
 The way to estimate the winner’s performance is to freeze the harness and evaluate it independently of the search. A researcher can use training tasks to develop any number of edits and validation tasks to choose among them. The test score retains its meaning as long as those decisions are settled before anyone consults the test set. If the score helps decide which harness to report, the test has become another round of validation. Fresh runs on the same tasks can establish how much of the gain repeats. Untouched tasks are what let us judge how much of it transfers.
 
@@ -87,9 +87,7 @@ The survey below records which experiments make those distinctions. The symbols 
 
 † These protocols explicitly reuse the scored tasks, with no separate split. A reported mean without a run-level standard deviation receives ◐. The significance column includes confidence intervals for an effect. RRSI’s intervals measure uncertainty across sampled tasks, a different source of variation from run-level standard deviations. [Task-level intervals](https://arxiv.org/html/2609.24972v3#A5.T6) · [Evidence for the survey](harness-rsi-01-landscape-evidence-20261204.json)
 
-For the Dream-RSI Terminal and SICA coding experiments, the reported scores come from tasks already used in the search. SkillOpt and HarnessPro both report separate validation and held-out test sets.
-
-RRSI goes further by checking both whether a gain transfers and whether the search can find it again. The researchers froze each selected harness and evaluated it unchanged on benchmarks excluded from search and hyperparameter tuning. They then repeated the full search with fresh randomness for proposing edits, keeping the budget and task splits fixed. In the workspace experiment, the base harness averaged 39.7 across JobBench, GDPval and APEX. The harness selected by the first search averaged 43.6 on those benchmarks, and the second search produced one that averaged 43.7. [RRSI, Table 7 and Appendix E](https://arxiv.org/html/2609.24972v3#A5.T7)
+RRSI evaluated frozen harnesses on benchmarks excluded from optimization, then repeated the entire search. These checks test whether the gain survives independent evaluation and whether the search can produce another useful winner. [RRSI, Appendix E](https://arxiv.org/html/2609.24972v3#A5.T7)
 
 ## Conclusion
 
